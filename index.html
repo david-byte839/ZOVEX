@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOVEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="assets/data.js"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="index.html">ZO<span>V</span>EX</a>
+    <div class="search-wrap">
+        <input type="text" class="search-bar" id="searchBar" placeholder="חפש סרט, סדרה...">
+    </div>
+</header>
+
+<main>
+    <section id="leaksSection">
+        <div class="section-header">
+            <h2 class="section-title">הדלפות בלעדיות</h2>
+        </div>
+        <div class="cards-row" id="leaksRow"></div>
+    </section>
+
+    <section id="moviesSection">
+        <div class="section-header">
+            <h2 class="section-title">סרטים</h2>
+        </div>
+        <div class="cards-row" id="moviesRow"></div>
+    </section>
+
+    <section id="seriesSection">
+        <div class="section-header">
+            <h2 class="section-title">סדרות</h2>
+        </div>
+        <div class="cards-row" id="seriesRow"></div>
+    </section>
+</main>
+
+<div class="support-menu" id="sMenu">
+    <a href="https://t.me/ZOVE8" target="_blank">💬 תמיכה</a>
+    <a href="https://t.me/ZOVE8" target="_blank">🐛 דיווח על תקלה</a>
+    <a href="https://t.me/ZOVE8" target="_blank">🎬 בקשת סרט</a>
+</div>
+<div class="support-btn" id="sBtn">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</div>
+
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-box">
+        <h2>🎬 פאנל ניהול ZOVEX</h2>
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('movie')">סרט</button>
+            <button class="admin-tab" onclick="switchTab('series')">סדרה</button>
+            <button class="admin-tab" onclick="switchTab('leak')">הדלפה</button>
+        </div>
+
+        <div id="tab-movie">
+            <label>שם הסרט</label>
+            <input id="m-name" placeholder="מואנה 2">
+            <label>שנה</label>
+            <input id="m-year" placeholder="2024">
+            <label>שרת וידאו</label>
+            <select id="m-player">
+                <option value="drive">Google Drive</option>
+                <option value="youtube">YouTube</option>
+                <option value="vimeo">Vimeo</option>
+                <option value="rumble">Rumble</option>
+            </select>
+            <label>ID של הסרט</label>
+            <input id="m-id" placeholder="הדבק את ה-ID כאן">
+            <label>לינק פוסטר (Imgur)</label>
+            <input id="m-poster" placeholder="https://i.imgur.com/...">
+            <label>חלק מסדרה עם חלקים? (השאר ריק אם לא)</label>
+            <input id="m-series" placeholder="שם הסדרה למשל: הדרקון">
+            <button onclick="addMovie()">+ הוסף סרט</button>
+        </div>
+
+        <div id="tab-series" style="display:none">
+            <label>שם הסדרה</label>
+            <input id="s-name" placeholder="ספידר-מן">
+            <label>מספר עונות</label>
+            <input id="s-seasons" type="number" placeholder="3">
+            <label>לינק פוסטר</label>
+            <input id="s-poster" placeholder="https://i.imgur.com/...">
+            <button onclick="addSeries()">+ הוסף סדרה</button>
+        </div>
+
+        <div id="tab-leak" style="display:none">
+            <label>שם ההדלפה</label>
+            <input id="l-name" placeholder="בקרוב...">
+            <label>לינק תמונה</label>
+            <input id="l-poster" placeholder="https://i.imgur.com/...">
+            <button onclick="addLeak()">+ הוסף הדלפה</button>
+        </div>
+
+        <button class="admin-close" onclick="document.getElementById('adminOverlay').style.display='none'">סגור</button>
+    </div>
+</div>
+
+<script src="assets/admin.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
