@@ -3,6 +3,8 @@ window.onload = () => { refreshSite(); };
 
 function refreshSite() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
+    
+    // הצגת בקרוב
     const soonMovies = db.filter(m => m.type === 'soon');
     const soonSection = document.getElementById('soonSection');
     if (soonMovies.length > 0 && soonSection) {
@@ -10,6 +12,7 @@ function refreshSite() {
         document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
     }
 
+    // הצגת סרטים וסדרות (ללא כפילויות של אותה סדרה)
     const mainContent = db.filter(m => m.type === 'movie' || m.type === 'series');
     const grid = document.getElementById('movieGrid');
     
@@ -40,6 +43,8 @@ function openDetails(name) {
     document.getElementById('pageDesc').innerText = currentContent.description || "";
     
     const detailsDiv = document.querySelector('.details');
+    
+    // ניקוי כפתורים קודמים
     const existingControls = document.getElementById('seriesControls');
     if(existingControls) existingControls.remove();
     const oldBtn = detailsDiv.querySelector('.play-btn');
@@ -52,12 +57,12 @@ function openDetails(name) {
                 <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:15px; border-radius:20px; font-weight:bold; font-size:18px; border:2px solid #ff3d00; background: white; color: #333;">
                     ${seasons.map(s => `<option value="${s}">עונה ${s}</option>`).join('')}
                 </select>
-                <div id="episodesList" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-top:15px;"></div>
+                <div id="episodesList"></div>
             </div>`;
         detailsDiv.insertAdjacentHTML('beforeend', html);
         loadEpisodes(name);
     } else {
-        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo(currentContent.link)">▶ צפייה ישירה</button>`);
+        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo('${currentContent.link}')">▶ צפייה ישירה</button>`);
     }
 
     document.getElementById('moviePage').style.display = 'block';
@@ -69,7 +74,11 @@ function loadEpisodes(name) {
     const episodes = db.filter(m => m.name === name && m.season === selectedSeason).sort((a,b) => a.episode - b.episode);
     
     document.getElementById('episodesList').innerHTML = episodes.map(e => `
-        <button onclick="playVideo('${e.link}')" style="padding:15px; background:#f0f0f0; border:none; border-radius:15px; font-weight:bold; font-size:16px;">${e.episode}</button>
+        <div class="episode-row" onclick="playVideo('${e.link}')">
+            <span class="episode-play-icon">▶</span>
+            <span class="episode-number">${e.episode}</span>
+            <span class="episode-name">${e.name}</span>
+        </div>
     `).join('');
 }
 
@@ -78,25 +87,21 @@ function playVideo(link) {
     container.innerHTML = ''; 
     let embedUrl = "";
 
-    // תמיכה ב-Dailymotion
     if (link.includes('dailymotion.com')) {
         const videoId = link.split('/').pop();
         embedUrl = `https://www.dailymotion.com/embed/video/${videoId}?autoplay=1`;
         container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     } 
-    // תמיכה ב-Rumble
     else if (link.startsWith('v') && !link.includes('http')) {
         const rumbleDivId = "rumble_" + link;
         container.innerHTML = `<div id="${rumbleDivId}"></div>`;
         !function(r,u,m,b,l,e){r._Rumble=b,r[b]||(r[b]=function(){(r[b]._=r[b]._||[]).push(arguments);if(r[b]._.length==1){l=u.createElement(m),e=u.getElementsByTagName(m)[0],l.async=1,l.src="https://rumble.com/embedJS/u4oqpwm"+(arguments[1].video?'.'+arguments[1].video:'')+"/?url="+encodeURIComponent(location.href)+"&args="+encodeURIComponent(JSON.stringify([].slice.apply(arguments))),e.parentNode.insertBefore(l,e)}})}(window, document, "script", "Rumble");
         window.Rumble("play", {"video": link, "div": rumbleDivId});
     }
-    // תמיכה ב-Google Drive
     else if (link.includes('drive.google.com')) {
         embedUrl = link.replace('/view', '/preview');
         container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     }
-    // קישור רגיל אחר
     else {
         container.innerHTML = `<iframe src="${link}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     }
