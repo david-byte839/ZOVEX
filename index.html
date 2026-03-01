@@ -10,10 +10,8 @@
 <body>
     <header class="header">
         <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש... (הזן קוד לניהול)">
+        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
     </header>
-
-    <div class="soon-banner" id="soonList"></div>
 
     <div class="cats">
         <button class="cat-btn" onclick="filterCat('all')">הכל</button>
@@ -24,9 +22,23 @@
 
     <main id="movieGrid" class="movie-grid"></main>
 
+    <div id="moviePage" class="movie-page">
+        <span class="back-btn" onclick="closePage()">✕</span>
+        <img id="pageImg" class="hero-img">
+        <div class="details">
+            <h1 id="pageTitle"></h1>
+            <p id="pageDesc"></p>
+            <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
+        </div>
+    </div>
+
+    <div id="videoModal" class="video-modal">
+        <span class="close-player" onclick="closePlayer()">✕</span>
+        <div id="playerContainer" class="player-container"></div>
+    </div>
+
     <a href="https://t.me/YOUR_USER" class="tg-float">💬 עזרה בטלגרם</a>
 
-    <script src="assets/data.js"></script>
     <script src="assets/app.js"></script>
 </body>
 </html>
