@@ -6,7 +6,6 @@ function refreshSite() {
     const grid = document.getElementById('movieGrid');
     if(!grid) return;
 
-    // סינון סרטים וסדרות (ללא "בקרוב")
     const mainContent = db.filter(m => m.type === 'movie' || m.type === 'series');
     const uniqueContent = [];
     const map = new Map();
@@ -35,7 +34,6 @@ function openDetails(name) {
     document.getElementById('pageDesc').innerText = currentContent.description || "";
     
     const detailsDiv = document.querySelector('.details');
-    // ניקוי אלמנטים ישנים כדי שלא יהיה בלגן
     const oldControls = document.getElementById('seriesControls');
     if(oldControls) oldControls.remove();
     const oldBtn = detailsDiv.querySelector('.play-btn');
@@ -66,8 +64,7 @@ function loadEpisodes(name) {
     document.getElementById('episodesList').innerHTML = episodes.map(e => `
         <div class="episode-row" onclick="playVideo('${e.link}')">
             <span class="episode-play-icon">▶</span>
-            <span class="episode-number">פרק ${e.episode}:</span>
-            <span class="episode-name">${e.name}</span>
+            <span class="episode-name">פרק ${e.episode}: ${e.name}</span>
         </div>
     `).join('');
 }
@@ -78,15 +75,7 @@ function playVideo(link) {
     if (link.includes('drive.google.com')) url = link.replace('/view', '/preview');
     if (link.includes('dailymotion.com')) url = `https://www.dailymotion.com/embed/video/${link.split('/').pop()}?autoplay=1`;
     
-    // תמיכה ב-Rumble
-    if (link.startsWith('v') && !link.includes('http')) {
-        const rid = "rumble_" + link;
-        container.innerHTML = `<div id="${rid}"></div>`;
-        !function(r,u,m,b,l,e){r._Rumble=b,r[b]||(r[b]=function(){(r[b]._=r[b]._||[]).push(arguments);if(r[b]._.length==1){l=u.createElement(m),e=u.getElementsByTagName(m)[0],l.async=1,l.src="https://rumble.com/embedJS/u4oqpwm"+(arguments[1].video?'.'+arguments[1].video:'')+"/?url="+encodeURIComponent(location.href)+"&args="+encodeURIComponent(JSON.stringify([].slice.apply(arguments))),e.parentNode.insertBefore(l,e)}})}(window, document, "script", "Rumble");
-        window.Rumble("play", {"video": link, "div": rid});
-    } else {
-        container.innerHTML = `<iframe src="${url}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
-    }
+    container.innerHTML = `<iframe src="${url}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     document.getElementById('videoModal').style.display = 'flex';
 }
 
