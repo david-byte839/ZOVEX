@@ -3,32 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | צפייה ישירה</title>
+    <title>ZOVEX | עולם של תוכן</title>
     <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="header">
         <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש...">
+        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
     </header>
+
     <div id="soonSection" class="soon-container" style="display:none;">
-        <h3 class="soon-title">בקרוב</h3>
+        <h3 class="soon-title">בקרוב ב-ZOVEX</h3>
         <div id="soonList" class="soon-list"></div>
     </div>
+
     <main id="movieGrid" class="movie-grid"></main>
+
     <div id="moviePage" class="movie-page">
         <span class="back-btn" onclick="closePage()">✕</span>
         <img id="pageImg" class="hero-img">
         <div class="details">
             <h1 id="pageTitle"></h1>
             <p id="pageDesc"></p>
-            <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
+            <button class="play-btn" id="mainPlayBtn" onclick="openPlayer()">▶ צפייה ישירה</button>
         </div>
     </div>
+
     <div id="videoModal" class="video-modal">
         <span class="close-player" onclick="closePlayer()">✕</span>
         <div id="playerContainer" class="player-container"></div>
     </div>
+
     <script src="assets/app.js"></script>
 </body>
 </html>
