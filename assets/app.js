@@ -1,71 +1,80 @@
-let currentFilter = 'הכל';
+const API_KEY = "AIzaSyBJ9INJkIFTCTVpkwhU-IMHgSaVN-QHzdc"; // המפתח הזמני שלך
+let db = JSON.parse(localStorage.getItem('zv_db')) || [];
 
+// פונקציית דיבור
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'he-IL';
+    window.speechSynthesis.speak(msg);
+}
+
+// הצגת הסרטים
 function render() {
-    const row = document.getElementById('contentRow');
-    const catBar = document.getElementById('categoriesBar');
-    
-    // רענון קטגוריות - מציג רק אם יש
-    catBar.innerHTML = CATS.length > 0 ? `<button class="cat-btn ${currentFilter==='הכל'?'active':''}" onclick="setFilter('הכל')">הכל</button>` : '';
-    CATS.forEach(c => {
-        catBar.innerHTML += `<button class="cat-btn ${currentFilter===c?'active':''}" onclick="setFilter('${c}')">${c}</button>`;
-    });
-
-    row.innerHTML = '';
-    const filtered = DB.filter(i => currentFilter === 'הכל' || i.category === currentFilter);
-    
-    if(filtered.length === 0) {
-        row.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#999; margin-top:50px;">אין תוכן להצגה. היכנס לניהול (ADMIN) כדי להוסיף.</p>';
-    }
-
-    filtered.forEach(item => {
+    const grid = document.getElementById('movieGrid');
+    grid.innerHTML = db.length ? '' : '<p style="text-align:center; grid-column:1/-1; color:#999;">אין תוכן כרגע. הקלד ADMIN בחיפוש כדי להוסיף.</p>';
+    db.forEach((item, index) => {
         const card = document.createElement('div');
-        card.className = 'movie-card';
+        card.className = 'card';
         card.innerHTML = `<img src="${item.poster}"><div class="card-title">${item.name}</div>`;
-        card.onclick = () => openPlayer(item);
-        row.appendChild(card);
+        card.onclick = () => alert("מפעיל את: " + item.name); // כאן אפשר להוסיף את הנגן
+        grid.appendChild(card);
     });
 }
 
-function setFilter(c) { currentFilter = c; render(); }
+// הוספת סרט עם בדיקת Gemini
+async function addItemWithAI() {
+    const name = document.getElementById('tit').value;
+    const poster = document.getElementById('pos').value;
+    const link = document.getElementById('lnk').value;
+    const status = document.getElementById('aiStatus');
+    const btn = document.getElementById('saveBtn');
 
-function openPlayer(item) {
-    document.getElementById('displayTitle').innerText = item.name;
-    const vArea = document.getElementById('videoContainer');
-    const epList = document.getElementById('episodesList');
-    epList.innerHTML = '';
-
-    if (item.type === 'movie') {
-        vArea.innerHTML = `<iframe src="${formatUrl(item.data)}" allowfullscreen></iframe>`;
-    } else {
-        vArea.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#fff; background:#000;">בחר פרק</div>`;
-        item.data.split('\n').forEach(line => {
-            if(!line.includes('|')) return;
-            const [n, url] = line.split('|');
-            const div = document.createElement('div');
-            div.style = "padding:15px; border-bottom:1px solid #eee; cursor:pointer;";
-            div.innerHTML = `▶ ${n}`;
-            div.onclick = () => vArea.innerHTML = `<iframe src="${formatUrl(url)}" allowfullscreen></iframe>`;
-            epList.appendChild(div);
-        });
+    if (!name || !poster || !link) {
+        speak("בבקשה תמלא את כל הפרטים.");
+        return alert("מלא את כל השדות");
     }
-    document.getElementById('playerOverlay').style.display = 'block';
+
+    status.innerText = "Gemini בודק את הנתונים...";
+    btn.disabled = true;
+    speak("אני שואלת את ג'ימיני אם הקישורים תקינים.");
+
+    const promptText = `בדוק אם הנתונים תקינים לאתר סטרימינג: שם: ${name}, תמונה: ${poster}, וידאו: ${link}. אם הכל נראה כמו קישור ישיר, ענה 'OK'. אם לא, הסבר בעברית מה הבעיה.`;
+
+    try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const data = await response.json();
+        const aiResult = data.candidates[0].content.parts[0].text.trim();
+
+        if (aiResult.toUpperCase().includes("OK")) {
+            db.push({ name, poster, link, category: "כללי" });
+            localStorage.setItem('zv_db', JSON.stringify(db));
+            speak("הסרט נשמר בהצלחה.");
+            render();
+            closeAdmin();
+        } else {
+            speak("ג'ימיני מצא בעיה: " + aiResult);
+            alert("הודעה מג'ימיני: " + aiResult);
+        }
+    } catch (e) {
+        speak("יש תקלה בחיבור ל-AI.");
+        console.error(e);
+    } finally {
+        status.innerText = "";
+        btn.disabled = false;
+    }
 }
 
-function formatUrl(url) {
-    return url.includes('drive.google.com') ? url.replace('/view', '/preview') : url;
-}
-
-function closePlayer() { 
-    document.getElementById('playerOverlay').style.display = 'none'; 
-    document.getElementById('videoContainer').innerHTML = ''; 
-}
-
-document.getElementById('searchBar').addEventListener('input', (e) => {
+// זיהוי קוד ניהול
+document.getElementById('mainSearch').addEventListener('input', (e) => {
     if(e.target.value.toUpperCase() === 'ADMIN') {
         e.target.value = '';
-        document.getElementById('adminOverlay').style.display = 'flex';
-        updateAdminUI();
+        document.getElementById('adminModal').style.display = 'flex';
     }
 });
 
+function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
 window.onload = render;
