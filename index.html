@@ -3,34 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | Streaming Platform</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <title>ZOVEX | Streaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <header>
+        <div class="container">
+            <div class="logo">ZO<span>V</span>EX</div>
+            <div class="search-wrapper">
+                <input type="text" id="mainSearch" placeholder="חפש סרט או סדרה...">
+            </div>
+        </div>
+    </header>
 
-<header>
-    <div class="container">
-        <div class="logo">ZO<span>V</span>EX</div>
-        <div class="search-wrapper">
-            <input type="text" id="mainSearch" placeholder="חפש סרט או הקלד ADMIN...">
-            <span class="search-icon">🔍</span>
+    <main class="container">
+        <div id="movieGrid" class="movie-grid"></div>
+    </main>
+
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePlayer()">&times;</span>
+            <div id="videoFrame" class="video-container"></div>
+            <h2 id="modalTitle"></h2>
         </div>
     </div>
-</header>
 
-<main class="container">
-    <div id="movieGrid" class="movie-grid"></div>
-</main>
-
-<div id="videoModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closePlayer()">&times;</span>
-        <div class="video-container" id="videoFrame"></div>
-        <h2 id="modalTitle"></h2>
-    </div>
-</div>
-
-<script src="assets/app.js"></script>
+    <script src="assets/app.js"></script>
 </body>
 </html>
