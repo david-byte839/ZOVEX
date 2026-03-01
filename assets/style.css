@@ -1,43 +1,37 @@
 :root { --main: #ff3d00; --bg: #ffffff; }
-body { background: var(--bg); font-family: 'Heebo', sans-serif; margin: 0; padding: 0; direction: rtl; overflow-x: hidden; width: 100vw; }
+body { background: var(--bg); font-family: 'Heebo', sans-serif; margin: 0; direction: rtl; overflow-x: hidden; }
 
-/* Header - קטן מאוד */
-.header { padding: 8px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; sticky; top: 0; z-index: 1000; height: 50px; box-sizing: border-box; }
-.logo { font-size: 18px; font-weight: 900; }
+/* Header */
+.header { padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; position: sticky; top: 0; z-index: 1000; }
+.logo { font-size: 24px; font-weight: 900; }
 .logo span { color: var(--main); }
-#mainSearch { padding: 6px 10px; border-radius: 15px; border: 1px solid #eee; background: #f9f9f9; width: 80px; font-size: 12px; }
+#mainSearch { padding: 10px 15px; border-radius: 25px; border: 1px solid #eee; background: #f9f9f9; outline: none; width: 140px; }
 
-/* Soon Section - תמונות קטנות */
-.soon-container { padding: 8px 12px; background: #fafafa; }
-.soon-title { font-size: 13px; font-weight: bold; margin-bottom: 5px; color: var(--main); }
-.soon-list { display: flex; gap: 8px; overflow-x: auto; }
-.soon-card img { width: 70px; height: 100px; object-fit: cover; border-radius: 10px; }
+/* Grid - חזר לנורמה */
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 15px; }
+.card { border-radius: 20px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); background: white; border: 1px solid #f0f0f0; cursor: pointer; }
+.card img { width: 100%; height: 210px; object-fit: cover; }
+.card-info { padding: 10px; text-align: center; font-weight: bold; font-size: 14px; }
 
-/* Main Grid - 3 סרטים בשורה כדי שלא יהיה ענק */
-.movie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; }
-.card { border-radius: 12px; overflow: hidden; background: white; border: 1px solid #f0f0f0; }
-.card img { width: 100%; height: 130px; object-fit: cover; }
-.card-info { padding: 5px; text-align: center; font-size: 11px; font-weight: bold; }
+/* Movie Page */
+.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; }
+.hero-img { width: 100%; height: 300px; object-fit: cover; }
+.back-btn { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.5); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 20px; z-index: 2100; }
+.details { padding: 20px; padding-bottom: 100px; }
+.play-btn { background: var(--main); color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: bold; font-size: 18px; margin-top: 15px; cursor: pointer; }
 
-/* Movie Page - דף פרטי סרט */
-.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; padding-bottom: 50px; }
-.hero-img { width: 100%; height: 200px; object-fit: cover; }
-.details { padding: 15px; }
-.details h2 { font-size: 18px; margin: 5px 0; }
-.details p { font-size: 13px; color: #666; margin-bottom: 10px; }
+/* עיצוב הפרקים החדש */
+#episodesList { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.episode-row { display: flex; align-items: center; background: #ffffff; border: 1px solid #eef2f6; border-radius: 15px; padding: 15px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.episode-play-icon { color: #ff0000; font-size: 18px; margin-left: 15px; }
+.episode-number { font-weight: bold; color: #5c6b89; margin-left: 10px; font-size: 16px; }
+.episode-name { color: #1a202c; font-size: 16px; flex-grow: 1; text-align: right; }
 
-/* Play Button & Select */
-.play-btn { background: var(--main); color: white; border: none; padding: 10px; width: 100%; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
-select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid #ddd; font-size: 13px; margin-bottom: 10px; }
+/* כפתור טלגרם צף */
+.tg-float { position: fixed; bottom: 25px; left: 25px; background: #229ED9; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4); z-index: 1500; transition: 0.3s; }
+.tg-float img { width: 30px; height: 30px; }
 
-/* Episode List - שורות עדינות */
-#episodesList { display: flex; flex-direction: column; gap: 6px; }
-.episode-row { display: flex; align-items: center; background: #fdfdfd; border: 1px solid #eee; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
-.episode-play-icon { color: #ff0000; font-size: 14px; margin-left: 10px; }
-.episode-number { font-weight: bold; font-size: 13px; margin-left: 8px; }
-.episode-name { font-size: 12px; color: #444; flex-grow: 1; }
-
-/* Player Modal */
+/* נגן */
 .video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; }
+.close-player { position: absolute; top: 20px; right: 20px; color: white; font-size: 35px; z-index: 3100; cursor: pointer; }
 .player-container { width: 100%; height: 100%; }
-.close-player { position: absolute; top: 10px; right: 10px; color: white; font-size: 25px; z-index: 3100; padding: 10px; }
