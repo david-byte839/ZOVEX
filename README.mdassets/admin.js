@@ -1,34 +1,36 @@
 const API_KEY = "AIzaSyBJ9INJkIFTCTVpkwhU-IMHgSaVN-QHzdc";
 
-async function saveNewContent() {
+async function smartSave() {
     const name = document.getElementById('adminName').value;
-    const poster = document.getElementById('adminPoster').value;
-    let dataLink = document.getElementById('adminData').value;
+    const link = document.getElementById('adminData').value;
+    const status = document.getElementById('status-msg');
 
-    if(!name || !poster || !dataLink) return alert("מלא את כל השדות");
+    status.innerText = "Gemini סורק את האתר לאיתור שגיאות...";
 
-    // תיקון אוטומטי לקישורי גוגל דרייב
-    if (dataLink.includes('drive.google.com')) {
-        dataLink = dataLink.replace('/view', '/preview').replace('/edit', '/preview');
-    }
-
+    // פנייה ל-AI עם הנחיה לזהות שגיאות ספציפיות בקוד או בנתיב
     try {
-        // בדיקת AI לתקינות הנתונים
+        const prompt = `System check: Folder is 'README.mdassets'. Home is '../index.html'. 
+        Current input: Name=${name}, Link=${link}. 
+        If link is invalid or path is wrong, tell me exactly which line or folder is the issue. 
+        If all good, reply only 'OK'.`;
+
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({contents: [{parts: [{text: `Is this a valid movie link? Name: ${name}, Link: ${dataLink}. Answer only OK.`}]}]})
+            body: JSON.stringify({contents: [{parts: [{text: prompt}]}]})
         });
-        const result = await resp.json();
-        
-        if (result.candidates[0].content.parts[0].text.includes("OK")) {
+        const data = await resp.json();
+        const aiResponse = data.candidates[0].content.parts[0].text;
+
+        if (aiResponse.trim().toUpperCase() === "OK") {
             let db = JSON.parse(localStorage.getItem('zovex_db')) || [];
-            db.push({ id: Date.now(), name, poster, data: dataLink });
+            db.push({id: Date.now(), name, data: link.replace('/view', '/preview'), poster: document.getElementById('adminPoster').value});
             localStorage.setItem('zovex_db', JSON.stringify(db));
-            alert("נשמר בהצלחה!");
-            window.location.href = '../index.html'; // חזרה לדף הבית
+            status.innerText = "נשמר! הכל תקין.";
         } else {
-            alert("ה-AI זיהה קישור לא תקין.");
+            // כאן ה-AI "צועק" על השגיאה הספציפית
+            status.style.color = "red";
+            status.innerText = "שגיאת AI: " + aiResponse;
         }
-    } catch(e) { alert("שגיאה בחיבור ל-AI"); }
+    } catch (e) { status.innerText = "שגיאה בחיבור למוח של ג'ימני."; }
 }
