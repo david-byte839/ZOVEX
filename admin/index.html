@@ -3,43 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | עולם של תוכן</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
+    <title>ZOVEX | ניהול</title>
+    <style>
+        body { font-family: 'Heebo', sans-serif; background: #f4f4f4; padding: 20px; direction: rtl; }
+        .box { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #eee; }
+        .edit-btn { background: #007bff; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer; }
+        .del-btn { background: #ff3d00; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer; margin-right: 5px; }
+    </style>
 </head>
 <body>
-    <header class="header">
-        <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
-    </header>
-
-    <div id="soonSection" class="soon-container" style="display:none;">
-        <h3 class="soon-title">בקרוב ב-ZOVEX</h3>
-        <div id="soonList" class="soon-list"></div>
+    <div class="box">
+        <h2 id="formTitle">ניהול תוכן ZOVEX</h2>
+        <input type="hidden" id="editId">
+        <input type="text" id="vName" placeholder="שם הסרט">
+        <input type="text" id="vLink" placeholder="קישור לסרט (Drive/Embed)">
+        <textarea id="vDesc" placeholder="תקציר העלילה..."></textarea>
+        <input type="text" id="vPoster" placeholder="קישור ישיר לפוסטר (.jpg / .png)">
+        
+        <label style="display:block; margin: 10px 0; font-weight: bold;">
+            <input type="checkbox" id="vSoon"> סרט בסטטוס "בקרוב"
+        </label>
+        
+        <button id="submitBtn" class="btn" onclick="saveContent()">+ שמור ופרסם</button>
+        <button id="cancelBtn" class="btn" style="background:#666; display:none; margin-top:5px;" onclick="resetForm()">ביטול עריכה</button>
+        <div id="adminList" style="margin-top:25px;"></div>
     </div>
-
-    <div class="cats">
-        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
-        <div id="dynamicCats" style="display:inline-block;"></div>
-    </div>
-
-    <main id="movieGrid" class="movie-grid"></main>
-
-    <div id="moviePage" class="movie-page">
-        <span class="back-btn" onclick="closePage()">✕</span>
-        <img id="pageImg" class="hero-img">
-        <div class="details">
-            <h1 id="pageTitle"></h1>
-            <p id="pageDesc"></p>
-            <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
-        </div>
-    </div>
-
-    <div id="videoModal" class="video-modal">
-        <span class="close-player" onclick="closePlayer()">✕</span>
-        <div id="playerContainer" class="player-container"></div>
-    </div>
-
-    <script src="assets/app.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>
