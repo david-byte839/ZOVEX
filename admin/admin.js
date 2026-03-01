@@ -3,7 +3,8 @@ window.onload = renderAdminList;
 function renderAdminList() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const list = document.getElementById('adminList');
-    list.innerHTML = '<h4 style="margin-top:20px;">סרטים קיימים:</h4>' + db.map(m => `
+    if(!list) return;
+    list.innerHTML = '<h4 style="margin-top:20px;">רשימת סרטים:</h4>' + db.map(m => `
         <div class="movie-item">
             <span>${m.name}</span>
             <div>
@@ -41,11 +42,11 @@ function editMovie(id) {
     document.getElementById('vDesc').value = m.description;
     document.getElementById('vPoster').value = m.poster;
     document.getElementById('vSoon').checked = (m.status === 'soon');
-    document.getElementById('submitBtn').innerText = "עדכן";
+    document.getElementById('submitBtn').innerText = "עדכן סרט";
 }
 
 function deleteMovie(id) {
-    if(!confirm("למחוק?")) return;
+    if(!confirm("למחוק סופית?")) return;
     let db = JSON.parse(localStorage.getItem('zv_db')) || [];
     localStorage.setItem('zv_db', JSON.stringify(db.filter(m => m.id !== id)));
     renderAdminList();
