@@ -10,20 +10,13 @@
 <body>
 
 <header>
-    <div class="logo-container">
-        <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a>
-    </div>
-    <div class="search-wrapper">
-        <input type="text" class="minimal-search" id="searchBar" placeholder="חפש סדרה או סרט...">
-    </div>
+    <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a>
+    <input type="text" class="minimal-search" id="searchBar" placeholder="חפש תוכן...">
     <div class="categories-bar" id="categoriesBar"></div>
 </header>
 
-<main id="mainGrid">
-    <section>
-        <h2 class="section-title">🎬 סרטים וסדרות</h2>
-        <div class="cards-row" id="contentRow"></div>
-    </section>
+<main>
+    <div class="cards-row" id="contentRow"></div>
 </main>
 
 <div class="player-overlay" id="playerOverlay">
@@ -35,9 +28,7 @@
                 <img id="displayPoster" src="" class="mini-poster">
                 <h2 id="displayTitle"></h2>
             </div>
-            <div class="description-box">
-                <p id="displayDesc"></p>
-            </div>
+            <div class="description-box"><p id="displayDesc"></p></div>
             <div id="episodesList" class="series-episodes-container"></div>
         </div>
     </div>
@@ -45,17 +36,35 @@
 
 <div id="adminOverlay" class="admin-modal">
     <div class="admin-box">
-        <h3>הוספת תוכן חדש</h3>
-        <select id="adminType">
-            <option value="movie">סרט</option>
-            <option value="series">סדרה</option>
-        </select>
-        <input type="text" id="adminName" placeholder="שם הכותר">
-        <input type="text" id="adminPoster" placeholder="לינק לתמונה (פוסטר)">
-        <textarea id="adminDesc" placeholder="תיאור קצר..."></textarea>
-        <textarea id="adminData" placeholder="לינק לסרט / רשימת פרקים (שם|לינק)"></textarea>
-        <button onclick="saveNewContent()">שמור תוכן</button>
-        <button onclick="closeAdmin()" class="cancel">ביטול</button>
+        <h3>ניהול ZOVEX</h3>
+        <div class="admin-tabs">
+            <button id="tabBtnAdd" onclick="switchTab('add')">הוספה/עריכה</button>
+            <button id="tabBtnManage" onclick="switchTab('manage')">ניהול קיים</button>
+            <button id="tabBtnCats" onclick="switchTab('cats')">קטגוריות</button>
+        </div>
+        
+        <div id="tabAdd">
+            <input type="text" id="adminName" placeholder="שם הכותר">
+            <select id="adminType"><option value="movie">סרט</option><option value="series">סדרה</option></select>
+            <select id="adminCatSelect"></select>
+            <input type="text" id="adminPoster" placeholder="קישור לתמונה">
+            <textarea id="adminDesc" placeholder="תיאור..."></textarea>
+            <textarea id="adminData" placeholder="קישור/קוד/פרקים (שם|קישור)"></textarea>
+            <button id="saveBtn" onclick="saveNewContent()">שמור תוכן</button>
+        </div>
+
+        <div id="tabManage" style="display:none;">
+            <input type="text" id="adminSearchInput" placeholder="חפש לעריכה..." oninput="searchInAdmin()">
+            <div id="manageItemsList" class="manage-list"></div>
+        </div>
+
+        <div id="tabCats" style="display:none;">
+            <input type="text" id="newCatName" placeholder="שם קטגוריה חדשה">
+            <button onclick="addCategory()">הוסף קטגוריה</button>
+            <div id="catsListAdmin" class="manage-list"></div>
+        </div>
+        
+        <button onclick="closeAdmin()" class="cancel">סגור X</button>
     </div>
 </div>
 
@@ -66,3 +75,4 @@
 <script src="assets/admin.js"></script>
 </body>
 </html>
+
