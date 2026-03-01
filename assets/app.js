@@ -7,20 +7,11 @@ function refreshSite() {
     const soonSection = document.getElementById('soonSection');
     if (soonMovies.length > 0) {
         soonSection.style.display = 'block';
-        document.getElementById('soonList').innerHTML = soonMovies.map(m => `
-            <div class="soon-card">
-                <img src="${m.poster}">
-                <span style="display:block;margin-top:5px;font-size:12px;">${m.name}</span>
-            </div>`).join('');
+        document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
     } else { if(soonSection) soonSection.style.display = 'none'; }
-
     const activeMovies = db.filter(m => m.status !== 'soon');
     const grid = document.getElementById('movieGrid');
-    if(grid) grid.innerHTML = activeMovies.map(m => `
-        <div class="card" onclick="showDescription('${m.id}')">
-            <img src="${m.poster}">
-            <div class="card-info">${m.name}</div>
-        </div>`).join('');
+    if(grid) grid.innerHTML = activeMovies.map(m => `<div class="card" onclick="showDescription('${m.id}')"><img src="${m.poster}"><div class="card-info">${m.name}</div></div>`).join('');
 }
 
 function showDescription(id) {
@@ -33,27 +24,16 @@ function showDescription(id) {
 }
 
 function closePage() { document.getElementById('moviePage').style.display = 'none'; }
-
 function openPlayer() {
-    let link = currentMovie.link;
-    let embed = link.includes('drive.google.com') ? link.replace('/view', '/preview').split('?')[0] : link;
+    let embed = currentMovie.link.includes('drive.google.com') ? currentMovie.link.replace('/view', '/preview').split('?')[0] : currentMovie.link;
     document.getElementById('playerContainer').innerHTML = `<iframe src="${embed}" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>`;
     document.getElementById('videoModal').style.display = 'flex';
 }
-
-function closePlayer() {
-    document.getElementById('videoModal').style.display = 'none';
-    document.getElementById('playerContainer').innerHTML = '';
-}
+function closePlayer() { document.getElementById('videoModal').style.display = 'none'; document.getElementById('playerContainer').innerHTML = ''; }
 
 document.getElementById('mainSearch').addEventListener('input', (e) => {
     if(e.target.value === 'ZOVEX_ADMIN_2026') {
-        let p = prompt("הזן סיסמת מנהל:");
-        if(p === 'Zvx@Master99') { 
-            window.location.href = 'admin/index.html';
-        } else {
-            alert("סיסמה שגויה");
-            e.target.value = '';
-        }
+        // עובר ישר לדף הניהול - הסיסמה תוקלד שם בתוך תיבה מעוצבת
+        window.location.href = 'admin/index.html';
     }
 });
