@@ -1,157 +1,46 @@
-// ═══════════════════════════════
-// ZOVEX – app.js משופר
-// לוגיקת דף הבית עם קטגוריות
-// ═══════════════════════════════
-
-let currentCategory = 'all'; // הקטגוריה הנוכחית
-
-function buildPlayerUrl(player, id) {
-    if (PLAYERS[player]) return PLAYERS[player](id);
-    return id;
-}
-
-function createMovieCard(movie) {
-    const a = document.createElement('a');
-    a.className = 'movie-card';
-    a.href = `player.html?type=movie&id=${movie.id}`;
-    a.innerHTML = `
-        <img src="${movie.poster || 'assets/no-poster.png'}" 
-             width="180" height="270" loading="lazy" alt="${movie.name}">
-        <div class="card-title">${movie.name}</div>
-        <div class="card-meta">${movie.year || ''}</div>
-    `;
-    return a;
-}
-
-function createLeakCard(leak) {
-    const a = document.createElement('a');
-    a.className = 'leak-card';
-    a.href = '#';
-    a.innerHTML = `
-        <img src="${leak.poster || 'assets/no-poster.png'}" 
-             width="180" height="270" loading="lazy" alt="${leak.name}">
-        <div class="leak-badge">🔥 LEAK</div>
-        <div class="card-title">${leak.name}</div>
-    `;
-    return a;
-}
-
-function createSeriesCard(series) {
-    const a = document.createElement('a');
-    a.className = 'movie-card';
-    a.href = `player.html?type=series&id=${series.id}`;
-    a.innerHTML = `
-        <img src="${series.poster || 'assets/no-poster.png'}" 
-             width="180" height="270" loading="lazy" alt="${series.name}">
-        <div class="card-title">${series.name}</div>
-        <div class="card-meta">סדרה</div>
-    `;
-    return a;
-}
-
-// פונקציה להצגת תוכן לפי קטגוריה
-function filterByCategory(category) {
-    currentCategory = category;
-    
-    // עדכון הכפתורים
-    document.querySelectorAll('.category-btn').forEach(btn => {
-        btn.classList.remove('active');
+function render() {
+    const row = document.getElementById('contentRow');
+    row.innerHTML = '';
+    DB.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        card.innerHTML = `<img src="${item.poster}"><div class="card-title">${item.name}</div>`;
+        card.onclick = () => openPlayer(item);
+        row.appendChild(card);
     });
-    event.target.classList.add('active');
-    
-    // הצגת התוכן המתאים
-    const moviesSection = document.getElementById('moviesSection');
-    const seriesSection = document.getElementById('seriesSection');
-    const leaksSection = document.getElementById('leaksSection');
-    
-    // הסתר הכל תחילה
-    moviesSection.style.display = 'none';
-    seriesSection.style.display = 'none';
-    leaksSection.style.display = 'none';
-    
-    // הצג לפי קטגוריה
-    if (category === 'all') {
-        moviesSection.style.display = 'block';
-        seriesSection.style.display = 'block';
-        leaksSection.style.display = 'block';
-    } else if (category === 'movies') {
-        moviesSection.style.display = 'block';
-    } else if (category === 'series') {
-        seriesSection.style.display = 'block';
-    } else if (category === 'leaks') {
-        leaksSection.style.display = 'block';
-    }
 }
 
-function renderAll() {
-    const moviesRow = document.getElementById('moviesRow');
-    const seriesRow = document.getElementById('seriesRow');
-    const leaksRow = document.getElementById('leaksRow');
+function openPlayer(item) {
+    const vArea = document.getElementById('videoContainer');
+    const epList = document.getElementById('episodesList');
+    document.getElementById('displayTitle').innerText = item.name;
+    document.getElementById('displayDesc').innerText = item.desc;
+    document.getElementById('displayPoster').src = item.poster;
+    epList.innerHTML = '';
 
-    moviesRow.innerHTML = '';
-    seriesRow.innerHTML = '';
-    leaksRow.innerHTML = '';
-
-    MOVIES.forEach(m => moviesRow.appendChild(createMovieCard(m)));
-    SERIES.forEach(s => seriesRow.appendChild(createSeriesCard(s)));
-    LEAKS.forEach(l => leaksRow.appendChild(createLeakCard(l)));
+    if (item.type === 'movie') {
+        vArea.innerHTML = `<iframe src="${item.data}" allowfullscreen></iframe>`;
+        epList.style.display = 'none';
+    } else {
+        vArea.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#fff;">בחר פרק</div>`;
+        epList.style.display = 'flex';
+        item.data.split('\n').forEach((line, index) => {
+            const [n, url] = line.split('|');
+            const div = document.createElement('div');
+            div.className = 'episode-row';
+            div.innerHTML = `<span class="ep-icon">▶</span><span class="ep-name">${n}</span><span class="ep-num">${index+1}</span>`;
+            div.onclick = () => vArea.innerHTML = `<iframe src="${url}" allowfullscreen></iframe>`;
+            epList.appendChild(div);
+        });
+    }
+    document.getElementById('playerOverlay').style.display = 'block';
 }
 
-// חיפוש משופר
-document.getElementById('searchBar').addEventListener('input', function() {
-    const q = this.value.toLowerCase();
+function closePlayer() { document.getElementById('playerOverlay').style.display = 'none'; document.getElementById('videoContainer').innerHTML = ''; }
 
-    // בדיקת סיסמת אדמין - שלב 1
-    if (this.value === 'ZOVEX_ADMIN_2026') {
-        this.value = '';
-        verifyAdminAccess(); // קורא לפונקציה שדורשת PIN
-        return;
-    }
-
-    const moviesRow = document.getElementById('moviesRow');
-    const seriesRow = document.getElementById('seriesRow');
-    const leaksRow = document.getElementById('leaksRow');
-    
-    moviesRow.innerHTML = '';
-    seriesRow.innerHTML = '';
-    leaksRow.innerHTML = '';
-
-    if (q === '') {
-        renderAll();
-        return;
-    }
-
-    // חיפוש בכל הקטגוריות
-    MOVIES.filter(m => m.name.toLowerCase().includes(q))
-          .forEach(m => moviesRow.appendChild(createMovieCard(m)));
-    SERIES.filter(s => s.name.toLowerCase().includes(q))
-          .forEach(s => seriesRow.appendChild(createSeriesCard(s)));
-    LEAKS.filter(l => l.name.toLowerCase().includes(q))
-          .forEach(l => leaksRow.appendChild(createLeakCard(l)));
-    
-    // הצג את כל הסקשנים כשמחפשים
-    document.getElementById('moviesSection').style.display = 'block';
-    document.getElementById('seriesSection').style.display = 'block';
-    document.getElementById('leaksSection').style.display = 'block';
+document.getElementById('searchBar').addEventListener('input', (e) => {
+    if(e.target.value === 'ADMIN123') document.getElementById('adminOverlay').style.display = 'flex';
+    // כאן אפשר להוסיף לוגיקת חיפוש רגילה
 });
 
-// כפתור תמיכה
-const sBtn = document.getElementById('sBtn');
-const sMenu = document.getElementById('sMenu');
-
-if (sBtn && sMenu) {
-    sBtn.addEventListener('click', () => {
-        sMenu.style.display = sMenu.style.display === 'flex' ? 'none' : 'flex';
-    });
-    
-    document.addEventListener('click', (e) => {
-        if (!sBtn.contains(e.target) && !sMenu.contains(e.target)) {
-            sMenu.style.display = 'none';
-        }
-    });
-}
-
-// טעינה ראשונית
-document.addEventListener('DOMContentLoaded', function() {
-    renderAll();
-});
+window.onload = render;
