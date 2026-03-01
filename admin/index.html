@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ZOVEX ADMIN | שליטה מלאה</title>
+    <style>
+        body { font-family: 'Heebo', sans-serif; background: #fff; padding: 20px; direction: rtl; }
+        .admin-box { max-width: 600px; margin: auto; border: 1px solid #eee; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        h2 { border-right: 5px solid #ff3d00; padding-right: 15px; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; border: 1px solid #ddd; box-sizing: border-box; }
+        button { width: 100%; padding: 18px; border: none; border-radius: 12px; cursor: pointer; font-weight: 900; font-size: 16px; transition: 0.3s; }
+        .btn-black { background: #1a1a1b; color: #fff; margin-top: 10px; }
+        .btn-green { background: #00c853; color: white; margin-top: 10px; }
+        #ai-status { padding: 15px; margin: 20px 0; border-radius: 10px; background: #fff5f2; color: #ff3d00; font-weight: bold; display: none; text-align: center; }
+        .content-list { margin-top: 40px; border-top: 2px solid #f8f8f8; padding-top: 20px; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }
+        .del-btn { background: #ff5252; color: white; width: auto; padding: 8px 15px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="admin-box">
+        <h2>ניהול תוכן ZOVEX</h2>
+        <div id="ai-status">סורק עם Gemini...</div>
+
+        <section>
+            <h3>🎬 הוספת סרט/סדרה</h3>
+            <input type="text" id="adminName" placeholder="שם הסרט">
+            <input type="text" id="adminPoster" placeholder="קישור פוסטר (תמונה)">
+            <input type="text" id="adminData" placeholder="קישור וידאו (Drive/Direct)">
+            <button class="btn-black" onclick="validateWithAI()">שמור עם סריקת Gemini</button>
+        </section>
+
+        <section style="margin-top: 30px; background: #f0fff4; padding: 20px; border-radius: 15px;">
+            <h3>⏳ בקרוב</h3>
+            <input type="text" id="soonText" placeholder="טקסט (לדוגמה: בקרוב מאוד!)">
+            <input type="text" id="soonPoster" placeholder="קישור לתמונה">
+            <button class="btn-green" onclick="saveSoon()">הוסף לרשימת המתנה</button>
+        </section>
+
+        <div class="content-list">
+            <h3>🗑️ מחיקת תכנים</h3>
+            <div id="moviesList">טוען...</div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
