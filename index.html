@@ -8,19 +8,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
 </head>
 <body>
-
     <header class="header">
         <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש... (ADMIN לניהול)">
+        <input type="text" id="mainSearch" placeholder="חיפוש... (הזן קוד לניהול)">
     </header>
 
-    <main>
-        <div id="movieGrid" class="movie-grid">
-            </div>
-    </main>
+    <div class="soon-banner" id="soonList"></div>
+
+    <div class="cats">
+        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
+        <button class="cat-btn" onclick="filterCat('מצוייר')">מצוייר</button>
+        <button class="cat-btn" onclick="filterCat('פעולה')">פעולה</button>
+        <button class="cat-btn" onclick="filterCat('דרמה')">דרמה</button>
+    </div>
+
+    <main id="movieGrid" class="movie-grid"></main>
+
+    <a href="https://t.me/YOUR_USER" class="tg-float">💬 עזרה בטלגרם</a>
 
     <script src="assets/data.js"></script>
     <script src="assets/app.js"></script>
-
 </body>
 </html>
