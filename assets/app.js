@@ -6,21 +6,15 @@ function refreshSite() {
     const grid = document.getElementById('movieGrid');
     if(!grid) return;
 
-    // בקרוב
-    const soonMovies = db.filter(m => m.type === 'soon');
-    const soonSection = document.getElementById('soonSection');
-    if(soonSection) {
-        if(soonMovies.length > 0) {
-            soonSection.style.display = 'block';
-            document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
-        } else { soonSection.style.display = 'none'; }
-    }
-
+    // סינון סרטים וסדרות (ללא "בקרוב")
     const mainContent = db.filter(m => m.type === 'movie' || m.type === 'series');
     const uniqueContent = [];
     const map = new Map();
     mainContent.forEach(item => {
-        if (!map.has(item.name)) { map.set(item.name, true); uniqueContent.push(item); }
+        if (!map.has(item.name)) {
+            map.set(item.name, true);
+            uniqueContent.push(item);
+        }
     });
 
     grid.innerHTML = uniqueContent.map(m => `
@@ -41,6 +35,7 @@ function openDetails(name) {
     document.getElementById('pageDesc').innerText = currentContent.description || "";
     
     const detailsDiv = document.querySelector('.details');
+    // ניקוי אלמנטים ישנים כדי שלא יהיה בלגן
     const oldControls = document.getElementById('seriesControls');
     if(oldControls) oldControls.remove();
     const oldBtn = detailsDiv.querySelector('.play-btn');
@@ -50,8 +45,8 @@ function openDetails(name) {
         const seasons = [...new Set(items.map(i => i.season))].sort((a,b) => a-b);
         detailsDiv.insertAdjacentHTML('beforeend', `
             <div id="seriesControls">
-                <p style="font-weight:bold; margin: 15px 0 5px 0;">בחר עונה:</p>
-                <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:12px; border-radius:15px; border:1px solid #ddd; background:white; font-family:'Heebo';">
+                <p style="font-weight:bold; margin: 20px 0 5px 0;">בחר עונה:</p>
+                <select id="seasonSelect" onchange="loadEpisodes('${name}')">
                     ${seasons.map(s => `<option value="${s}">עונה ${s}</option>`).join('')}
                 </select>
                 <div id="episodesList"></div>
@@ -83,6 +78,7 @@ function playVideo(link) {
     if (link.includes('drive.google.com')) url = link.replace('/view', '/preview');
     if (link.includes('dailymotion.com')) url = `https://www.dailymotion.com/embed/video/${link.split('/').pop()}?autoplay=1`;
     
+    // תמיכה ב-Rumble
     if (link.startsWith('v') && !link.includes('http')) {
         const rid = "rumble_" + link;
         container.innerHTML = `<div id="${rid}"></div>`;
