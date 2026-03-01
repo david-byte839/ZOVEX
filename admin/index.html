@@ -2,53 +2,38 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>ZOVEX | ניהול</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOVEX | עולם של תוכן</title>
+    <link rel="stylesheet" href="assets/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Heebo', sans-serif; background: #f4f7f6; padding: 20px; color: #333; }
-        .box { max-width: 450px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
-        h2 { text-align: center; color: #ff3d00; margin-bottom: 20px; }
-        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
-        .btn { background: #ff3d00; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-weight: 900; cursor: pointer; margin-top: 10px; }
-        .badge { font-weight: bold; font-size: 11px; display: block; margin-bottom: 10px; text-align: left; }
-        .help-link { display: block; text-align: center; margin-top: 15px; color: #777; font-size: 12px; text-decoration: none; }
-    </style>
 </head>
 <body>
-    <div class="box">
-        <h2>הוספת תוכן</h2>
-        <a href="https://imgbb.com/" target="_blank" class="help-link">📸 לחץ כאן להעלאת תמונה מהטלפון (והעתק לינק)</a>
-        
-        <input type="text" id="vLink" placeholder="קישור וידאו או קוד הטמעה (Embed)" oninput="detectSource(this.value)">
-        <span id="linkBadge" class="badge"></span>
+    <header class="header">
+        <div class="logo">ZOVEX<span>.</span></div>
+        <input type="text" id="mainSearch" placeholder="חיפוש... (1995 לניהול)">
+    </header>
 
-        <input type="text" id="vName" placeholder="שם הסרט/סדרה">
-        
-        <select id="vType" onchange="document.getElementById('sFields').style.display=(this.value=='series'?'flex':'none')">
-            <option value="movie">סרט</option>
-            <option value="series">סדרה</option>
-        </select>
+    <div class="soon-banner" id="soonList"></div>
 
-        <div id="sFields" style="display:none; gap:10px;">
-            <input type="number" id="vSeason" placeholder="עונה" value="1">
-            <input type="number" id="vEpisode" placeholder="פרק" value="1">
-        </div>
-
-        <select id="vCategory">
-            <option value="פעולה">פעולה</option>
-            <option value="מצוייר">מצוייר</option>
-            <option value="דרמה">דרמה</option>
-        </select>
-
-        <select id="vStatus">
-            <option value="live">פרסם מיד</option>
-            <option value="soon">סמן כ"בקרוב"</option>
-        </select>
-
-        <input type="text" id="vPoster" placeholder="לינק לתמונה (פוסטר)">
-        
-        <button class="btn" onclick="saveContent()">שמור עם סריקת Gemini</button>
+    <div class="cats">
+        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
+        <button class="cat-btn" onclick="filterCat('מצוייר')">מצוייר</button>
+        <button class="cat-btn" onclick="filterCat('פעולה')">פעולה</button>
     </div>
-    <script src="admin.js"></script>
+
+    <div id="videoModal" class="video-modal" onclick="closePlayer()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closePlayer()">&times;</span>
+            <div id="playerContainer"></div>
+            <h2 id="playingTitle" style="color:white; padding:15px; margin:0; font-size:18px;"></h2>
+        </div>
+    </div>
+
+    <main id="movieGrid" class="movie-grid"></main>
+
+    <a href="https://t.me/YOUR_USER" class="tg-float">💬 עזרה בטלגרם</a>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/app.js"></script>
 </body>
 </html>
