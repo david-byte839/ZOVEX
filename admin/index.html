@@ -3,46 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | עריכת תוכן</title>
-    <style>
-        body { font-family: 'Heebo', sans-serif; background: #f4f4f4; padding: 15px; direction: rtl; }
-        .box { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        h2 { margin-top: 0; color: #333; }
-        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
-        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 5px; }
-        .cancel-btn { background: #666; display: none; } /* כפתור ביטול מוסתר כברירת מחדל */
-        
-        .movie-list { margin-top: 25px; border-top: 2px solid #eee; padding-top: 15px; }
-        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #eee; }
-        .actions { display: flex; gap: 5px; }
-        .edit-btn { background: #007bff; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
-        .del-btn { background: #dc3545; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
-    </style>
+    <title>ZOVEX | עולם של תוכן</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="box">
-        <h2 id="formTitle">הוספת סרט חדש</h2>
-        <a href="https://imgbb.com/" target="_blank" style="font-size:12px; color: #0066cc; display: block; margin-bottom: 10px;">📸 העלאת תמונה (חובה לבחור Direct Link)</a>
-        
-        <input type="hidden" id="editId"> <input type="text" id="vName" placeholder="שם הסרט">
-        <input type="text" id="vLink" placeholder="קישור וידאו (Drive/Embed)">
-        <textarea id="vDesc" placeholder="תקציר העלילה..."></textarea>
-        <input type="text" id="vPoster" placeholder="לינק ישיר לתמונה (מסתיימת ב-.jpg)">
-        
-        <select id="vCategory">
-            <option value="פעולה">פעולה</option>
-            <option value="מצוייר">מצוייר</option>
-            <option value="דרמה">דרמה</option>
-        </select>
-        
-        <button id="submitBtn" class="btn" onclick="saveContent()">+ פרסם באתר</button>
-        <button id="cancelBtn" class="btn cancel-btn" onclick="resetForm()">ביטול עריכה</button>
+    <header class="header">
+        <div class="logo">ZOVEX<span>.</span></div>
+        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
+    </header>
 
-        <div class="movie-list">
-            <h3>ניהול סרטים קיימים</h3>
-            <div id="adminList"></div>
+    <div id="soonSection" class="soon-container" style="display:none;">
+        <h3 class="soon-title">בקרוב ב-ZOVEX</h3>
+        <div id="soonList" class="soon-list"></div>
+    </div>
+
+    <div class="cats">
+        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
+        <div id="dynamicCats" style="display:inline-block;"></div>
+    </div>
+
+    <main id="movieGrid" class="movie-grid"></main>
+
+    <div id="moviePage" class="movie-page">
+        <span class="back-btn" onclick="closePage()">✕</span>
+        <img id="pageImg" class="hero-img">
+        <div class="details">
+            <h1 id="pageTitle"></h1>
+            <p id="pageDesc"></p>
+            <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
         </div>
     </div>
-    <script src="admin.js"></script>
+
+    <div id="videoModal" class="video-modal">
+        <span class="close-player" onclick="closePlayer()">✕</span>
+        <div id="playerContainer" class="player-container"></div>
+    </div>
+
+    <script src="assets/app.js"></script>
 </body>
 </html>
