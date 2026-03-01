@@ -1,21 +1,14 @@
-const grid = document.getElementById('movieGrid');
-
 function render() {
     const db = JSON.parse(localStorage.getItem('zovex_db')) || [];
-    if(db.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#999;">אין תוכן זמין.</p>';
-        return;
-    }
-    grid.innerHTML = db.map(item => `
-        <div class="card" onclick="openPlayer('${item.data}', '${item.name}')">
-            <img src="${item.poster}">
-            <div class="card-info">${item.name}</div>
-        </div>
-    `).join('');
+    const grid = document.getElementById('movieGrid');
+    grid.innerHTML = db.map(i => `
+        <div class="card" onclick="openPlayer('${i.data}')">
+            <img src="${i.poster}">
+            <p>${i.name}</p>
+        </div>`).join('');
 }
 
-function openPlayer(link, title) {
-    document.getElementById('modalTitle').innerText = title;
+function openPlayer(link) {
     document.getElementById('videoFrame').innerHTML = `<iframe src="${link}" allowfullscreen></iframe>`;
     document.getElementById('videoModal').style.display = 'flex';
 }
@@ -25,12 +18,10 @@ function closePlayer() {
     document.getElementById('videoFrame').innerHTML = '';
 }
 
-// קוד כניסה סודי לניהול - ללא רמז למשתמש
 document.getElementById('mainSearch').addEventListener('input', (e) => {
     if(e.target.value.toUpperCase() === 'ADMIN') {
-        // תיקון נתיב: הולך לתיקייה README.mdassets כפי שמופיע ב-GitHub שלך
+        // הנתיב המדויק לתיקייה שלך ב-GitHub למניעת 404
         window.location.href = 'README.mdassets/index.html';
     }
 });
-
 window.onload = render;
