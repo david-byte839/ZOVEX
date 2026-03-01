@@ -2,46 +2,47 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>ZOVEX | פאנל ניהול</title>
-    <script>
-        // חסימת כניסה ישירה לכתובת
-        if (document.referrer === "" || !document.referrer.includes(window.location.hostname)) {
-            document.body.innerHTML = "<h1 style='text-align:center; color:red; margin-top:50px;'>גישה חסומה - יש להתחבר מדף הבית</h1>";
-            setTimeout(() => { window.location.href = "../index.html"; }, 2000);
-        }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOVEX | עריכת תוכן</title>
     <style>
-        body { font-family: 'Heebo', sans-serif; background: #f0f2f5; padding: 20px; direction: rtl; }
-        .box { max-width: 450px; margin: 40px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-        h2 { text-align: center; color: #111; margin-top: 0; }
-        input, select, textarea { width: 100%; padding: 14px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 15px; }
-        textarea { height: 100px; resize: none; }
-        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; cursor: pointer; font-weight: 900; font-size: 16px; margin-top: 15px; transition: 0.3s; }
-        .btn:hover { background: #e63600; }
-        .help-link { display: block; text-align: center; margin-bottom: 20px; color: #0066cc; font-size: 13px; text-decoration: none; font-weight: bold; }
+        body { font-family: 'Heebo', sans-serif; background: #f4f4f4; padding: 15px; direction: rtl; }
+        .box { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #333; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 5px; }
+        .cancel-btn { background: #666; display: none; } /* כפתור ביטול מוסתר כברירת מחדל */
+        
+        .movie-list { margin-top: 25px; border-top: 2px solid #eee; padding-top: 15px; }
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #eee; }
+        .actions { display: flex; gap: 5px; }
+        .edit-btn { background: #007bff; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+        .del-btn { background: #dc3545; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
     </style>
 </head>
 <body>
     <div class="box">
-        <h2>הוספת תוכן ל-ZOVEX</h2>
-        <a href="https://imgbb.com/" target="_blank" class="help-link">📸 לחץ כאן להעלאת תמונה מהטלפון (והעתק לינק)</a>
+        <h2 id="formTitle">הוספת סרט חדש</h2>
+        <a href="https://imgbb.com/" target="_blank" style="font-size:12px; color: #0066cc; display: block; margin-bottom: 10px;">📸 העלאת תמונה (חובה לבחור Direct Link)</a>
         
-        <input type="text" id="vLink" placeholder="קישור לסרט (Drive / YouTube / Embed)">
-        <input type="text" id="vName" placeholder="שם הסרט / סדרה">
-        <textarea id="vDesc" placeholder="תקציר העלילה (יופיע בדף הסרט)..."></textarea>
+        <input type="hidden" id="editId"> <input type="text" id="vName" placeholder="שם הסרט">
+        <input type="text" id="vLink" placeholder="קישור וידאו (Drive/Embed)">
+        <textarea id="vDesc" placeholder="תקציר העלילה..."></textarea>
+        <input type="text" id="vPoster" placeholder="לינק ישיר לתמונה (מסתיימת ב-.jpg)">
         
         <select id="vCategory">
             <option value="פעולה">פעולה</option>
             <option value="מצוייר">מצוייר</option>
             <option value="דרמה">דרמה</option>
-            <option value="קומדיה">קומדיה</option>
         </select>
         
-        <input type="text" id="vPoster" placeholder="לינק לתמונה (פוסטר)">
-        
-        <button class="btn" onclick="saveContent()">+ פרסם סרט באתר</button>
-    </div>
+        <button id="submitBtn" class="btn" onclick="saveContent()">+ פרסם באתר</button>
+        <button id="cancelBtn" class="btn cancel-btn" onclick="resetForm()">ביטול עריכה</button>
 
+        <div class="movie-list">
+            <h3>ניהול סרטים קיימים</h3>
+            <div id="adminList"></div>
+        </div>
+    </div>
     <script src="admin.js"></script>
 </body>
 </html>
