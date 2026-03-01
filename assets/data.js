@@ -1,14 +1,8 @@
-let DB = JSON.parse(localStorage.getItem('zovex_db')) || [
-    {
-        id: 1,
-        name: "הכבוד של אשח",
-        type: "series",
-        poster: "https://via.placeholder.com/300x450",
-        desc: "דרמת פשע מרתקת...",
-        data: "פרק 1|https://example.com/1\nפרק 2|https://example.com/2"
-    }
-];
+// טעינת נתונים מהזיכרון המקומי (LocalStorage)
+let DB = JSON.parse(localStorage.getItem('zovex_db')) || [];
+let CATS = JSON.parse(localStorage.getItem('zovex_cats')) || ["סרטים", "סדרות", "מצוירים"];
 
-function saveDB() {
+function saveAll() {
     localStorage.setItem('zovex_db', JSON.stringify(DB));
+    localStorage.setItem('zovex_cats', JSON.stringify(CATS));
 }
