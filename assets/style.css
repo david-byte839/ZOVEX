@@ -1,22 +1,46 @@
-:root { --main: #ff3d00; --bg: #ffffff; }
-body { background: var(--bg); font-family: 'Heebo', sans-serif; margin: 0; direction: rtl; }
-.header { padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; position: sticky; top: 0; z-index: 1000; }
-.logo { font-size: 26px; font-weight: 900; }
-.logo span { color: var(--main); }
-#mainSearch { padding: 10px 15px; border-radius: 25px; border: 1px solid #eee; background: #f9f9f9; outline: none; width: 140px; }
-.soon-container { padding: 15px; background: #fafafa; border-bottom: 1px solid #eee; }
-.soon-title { font-size: 18px; font-weight: 900; margin-bottom: 10px; color: var(--main); }
-.soon-list { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; }
-.soon-card img { width: 110px; height: 160px; object-fit: cover; border-radius: 25px; border: 1px solid #eee; }
-.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; padding: 20px; }
-.card { border-radius: 25px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer; background: white; border: 1px solid #f0f0f0; }
-.card img { width: 100%; height: 220px; object-fit: cover; }
-.card-info { padding: 12px; text-align: center; font-weight: bold; }
-.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; }
-.hero-img { width: 100%; height: 350px; object-fit: cover; }
-.details { padding: 25px; }
-.play-btn { background: var(--main); color: white; border: none; padding: 18px; width: 100%; border-radius: 25px; font-weight: 900; font-size: 20px; cursor: pointer; margin-top: 15px; }
-.video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; justify-content: center; align-items: center; }
-.player-container { width: 100%; height: 80%; }
-.close-player, .back-btn { position: absolute; top: 20px; right: 20px; color: white; font-size: 35px; cursor: pointer; z-index: 3100; }
-.back-btn { background: rgba(0,0,0,0.5); width: 45px; height: 45px; border-radius: 50%; text-align: center; line-height: 45px; }
+/* עיצוב רשימת פרקים בשורות */
+#episodesList {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.episode-row {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: right;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.episode-row:hover {
+    background: #f9f9f9;
+    transform: scale(1.01);
+}
+
+.episode-play-icon {
+    color: #ff0000; /* צבע אדום כמו בתמונה */
+    font-size: 20px;
+    margin-left: 15px;
+}
+
+.episode-number {
+    font-weight: bold;
+    color: #555;
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+.episode-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 16px;
+    flex-grow: 1;
+}
