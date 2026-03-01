@@ -1,2 +1,7 @@
-let DB = JSON.parse(localStorage.getItem('zovex_db')) || [];
-function saveAll() { localStorage.setItem('zovex_db', JSON.stringify(DB)); }
+// ניהול נתונים אוטומטי
+if (!localStorage.getItem('zv_db')) {
+    localStorage.setItem('zv_db', JSON.stringify([]));
+}
+if (!localStorage.getItem('zv_soon')) {
+    localStorage.setItem('zv_soon', JSON.stringify([]));
+}
