@@ -1,98 +1,56 @@
 window.onload = renderAdminList;
-
-// פונקציה להצגת הרשימה עם כפתורי עריכה ומחיקה
 function renderAdminList() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    const listDiv = document.getElementById('adminList');
-    
-    if(db.length === 0) {
-        listDiv.innerHTML = "<p>אין סרטים באתר.</p>";
-        return;
-    }
-
-    listDiv.innerHTML = db.map(m => `
+    const list = document.getElementById('adminList');
+    list.innerHTML = db.map(m => `
         <div class="movie-item">
-            <span style="font-weight:bold;">${m.name}</span>
-            <div class="actions">
+            <span>${m.name} ${m.status==='soon'?'(בקרוב)':''}</span>
+            <div>
                 <button class="edit-btn" onclick="editMovie('${m.id}')">ערוך</button>
                 <button class="del-btn" onclick="deleteMovie('${m.id}')">מחק</button>
             </div>
-        </div>
-    `).join('');
+        </div>`).join('');
 }
-
-// פונקציה ששואבת את הפרטים לטופס כדי לערוך אותם
-function editMovie(id) {
-    const db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    const movie = db.find(m => m.id === id);
-    
-    if(!movie) return;
-
-    // מילוי השדות בפרטים הקיימים
-    document.getElementById('editId').value = movie.id;
-    document.getElementById('vName').value = movie.name;
-    document.getElementById('vLink').value = movie.link;
-    document.getElementById('vDesc').value = movie.description || '';
-    document.getElementById('vPoster').value = movie.poster;
-    document.getElementById('vCategory').value = movie.category;
-
-    // שינוי המראה של הכפתורים
-    document.getElementById('formTitle').innerText = "עריכת סרט: " + movie.name;
-    document.getElementById('submitBtn').innerText = "שמור שינויים";
-    document.getElementById('cancelBtn').style.display = "block";
-    
-    window.scrollTo(0, 0); // קופץ לראש הדף כדי לראות את הטופס
-}
-
 function saveContent() {
-    const editId = document.getElementById('editId').value;
-    const db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    
-    const movieData = {
-        id: editId || Date.now().toString(),
+    const id = document.getElementById('editId').value || Date.now().toString();
+    const movie = {
+        id,
         name: document.getElementById('vName').value,
         link: document.getElementById('vLink').value,
         description: document.getElementById('vDesc').value,
-        category: document.getElementById('vCategory').value,
-        poster: document.getElementById('vPoster').value
+        poster: document.getElementById('vPoster').value,
+        status: document.getElementById('vSoon').checked ? 'soon' : 'active'
     };
-
-    if(!movieData.name || !movieData.link || !movieData.poster) {
-        return alert("חובה למלא שם, קישור ופוסטר!");
-    }
-
-    if(editId) {
-        // מצב עריכה: מוצאים את האינדקס של הסרט הקיים ומחליפים אותו
-        const index = db.findIndex(m => m.id === editId);
-        db[index] = movieData;
-        alert("השינויים נשמרו בהצלחה!");
-    } else {
-        // מצב הוספה רגיל
-        db.push(movieData);
-        alert("סרט חדש נוסף לאתר!");
-    }
-
+    if(!movie.name || !movie.poster) return alert("מלא שם ופוסטר!");
+    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
+    const idx = db.findIndex(m => m.id === id);
+    if(idx > -1) db[idx] = movie; else db.push(movie);
     localStorage.setItem('zv_db', JSON.stringify(db));
     resetForm();
     renderAdminList();
 }
-
-// איפוס הטופס למצב הוספה רגיל
+function editMovie(id) {
+    const db = JSON.parse(localStorage.getItem('zv_db')) || [];
+    const m = db.find(x => x.id === id);
+    document.getElementById('editId').value = m.id;
+    document.getElementById('vName').value = m.name;
+    document.getElementById('vLink').value = m.link;
+    document.getElementById('vDesc').value = m.description;
+    document.getElementById('vPoster').value = m.poster;
+    document.getElementById('vSoon').checked = (m.status === 'soon');
+    document.getElementById('submitBtn').innerText = "שמור שינויים";
+    document.getElementById('cancelBtn').style.display = "block";
+}
+function deleteMovie(id) {
+    if(!confirm("למחוק?")) return;
+    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
+    localStorage.setItem('zv_db', JSON.stringify(db.filter(m => m.id !== id)));
+    renderAdminList();
+}
 function resetForm() {
     document.getElementById('editId').value = '';
-    document.getElementById('vName').value = '';
-    document.getElementById('vLink').value = '';
-    document.getElementById('vDesc').value = '';
-    document.getElementById('vPoster').value = '';
-    document.getElementById('formTitle').innerText = "הוספת סרט חדש";
-    document.getElementById('submitBtn').innerText = "+ פרסם באתר";
+    document.querySelectorAll('input, textarea').forEach(i => i.value = '');
+    document.getElementById('vSoon').checked = false;
+    document.getElementById('submitBtn').innerText = "+ שמור ופרסם";
     document.getElementById('cancelBtn').style.display = "none";
-}
-
-function deleteMovie(id) {
-    if(!confirm("למחוק את הסרט לצמיתות?")) return;
-    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    db = db.filter(m => m.id !== id);
-    localStorage.setItem('zv_db', JSON.stringify(db));
-    renderAdminList();
 }
