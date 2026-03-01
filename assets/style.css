@@ -1,32 +1,13 @@
-:root { --main: #ff3d00; --bg: #ffffff; }
-body { background: var(--bg); font-family: 'Heebo', sans-serif; margin: 0; direction: rtl; overflow-x: hidden; }
-.header { padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; position: sticky; top: 0; z-index: 1000; }
-.logo { font-size: 26px; font-weight: 900; }
+:root { --main: #ff3d00; }
+body { margin: 0; font-family: sans-serif; direction: rtl; background: #fff; }
+.header { padding: 15px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 10; }
+.logo { font-size: 24px; font-weight: bold; }
 .logo span { color: var(--main); }
-#mainSearch { padding: 10px 15px; border-radius: 50px; border: 1px solid #f0f0f0; width: 140px; background: #f9f9f9; outline: none; }
-
-/* פס בקרוב דינמי */
-.soon-container { padding: 15px; background: #fafafa; border-bottom: 1px solid #eee; }
-.soon-title { font-size: 16px; margin: 0 0 10px 0; color: var(--main); font-weight: 900; }
-.soon-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
-.soon-list::-webkit-scrollbar { display: none; }
-.soon-card { position: relative; min-width: 100px; text-align: center; }
-.soon-card img { width: 100px; height: 145px; object-fit: cover; border-radius: 10px; border: 1px solid #ddd; }
-.soon-card span { display: block; font-size: 11px; font-weight: bold; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.soon-badge { position: absolute; top: 5px; right: 5px; background: var(--main); color: white; font-size: 9px; padding: 2px 5px; border-radius: 4px; font-weight: bold; }
-
+.soon-container { padding: 15px; background: #f9f9f9; }
+.soon-list { display: flex; gap: 10px; overflow-x: auto; }
+.soon-card img { width: 100px; height: 140px; border-radius: 8px; object-fit: cover; }
 .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 15px; }
-.card { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; cursor: pointer; }
-.card img { width: 100%; height: 210px; object-fit: cover; }
-.card-info { padding: 10px; text-align: center; font-weight: bold; font-size: 14px; }
-
-.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; }
-.hero-img { width: 100%; height: 350px; object-fit: cover; }
-.details { padding: 20px; }
-.play-btn { background: var(--main); color: white; border: none; padding: 16px; width: 100%; border-radius: 12px; font-weight: 900; font-size: 18px; margin-top: 20px; cursor: pointer; }
-
-.video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; justify-content: center; align-items: center; }
-.player-container { width: 100%; height: 80%; }
-.close-player, .back-btn { position: absolute; top: 20px; right: 20px; color: white; font-size: 30px; cursor: pointer; z-index: 3100; }
-.back-btn { background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; }
-
+.card img { width: 100%; height: 200px; border-radius: 10px; object-fit: cover; }
+.movie-page { display: none; position: fixed; top: 0; width: 100%; height: 100%; background: #fff; z-index: 20; }
+.hero-img { width: 100%; height: 300px; object-fit: cover; }
+.video-modal { display: none; position: fixed; top: 0; width: 100%; height: 100%; background: #000; z-index: 30; }
