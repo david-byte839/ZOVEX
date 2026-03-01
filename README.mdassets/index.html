@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ZOVEX ADMIN | שליטה מלאה באתר</title>
+    <style>
+        body { font-family: 'Heebo', sans-serif; background: #ffffff; color: #333; padding: 40px; }
+        .admin-box { max-width: 700px; margin: auto; border: 1px solid #f0f0f0; padding: 30px; border-radius: 25px; box-shadow: 0 15px 45px rgba(0,0,0,0.03); }
+        h2 { border-right: 5px solid #ff3d00; padding-right: 15px; margin-bottom: 25px; font-weight: 900; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 12px; background: #fafafa; font-size: 16px; }
+        button { width: 100%; padding: 18px; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; transition: 0.3s; margin-top: 15px; font-size: 16px; }
+        .btn-black { background: #1a1a1b; color: #fff; }
+        .btn-green { background: #00c853; color: white; }
+        #ai-status { padding: 15px; margin: 20px 0; border-radius: 10px; text-align: center; background: #fff8f6; color: #ff3d00; font-weight: bold; }
+        .content-list { margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; border: 1px solid #f9f9f9; margin-bottom: 10px; border-radius: 10px; }
+        .del-btn { background: #ff5252; color: white; padding: 8px 20px; width: auto; font-size: 14px; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="admin-box">
+        <h2>ניהול תוכן ZOVEX</h2>
+        <div id="ai-status">ה-AI של Gemini ממתין לפקודה שלך לסריקת קישורים...</div>
+
+        <section>
+            <h3>🎬 הוספת סרט/סדרה</h3>
+            <input type="text" id="adminName" placeholder="שם הסרט (למשל: מהיר ועצבני 10)">
+            <input type="text" id="adminPoster" placeholder="קישור לתמונת פוסטר (Direct Image Link)">
+            <input type="text" id="adminData" placeholder="קישור לוידאו (Google Drive / Direct)">
+            <button class="btn-black" onclick="validateAndSave()">סרוק עם Gemini ושמור באתר</button>
+        </section>
+
+        <section style="margin-top: 50px;">
+            <h3>⏳ ניהול קטגוריית "בקרוב"</h3>
+            <input type="text" id="comingPoster" placeholder="קישור לתמונה המעוצבת של הבקרוב">
+            <input type="text" id="comingText" placeholder="מה לכתוב על התמונה? (למשל: יעלה ביום שישי!)">
+            <button class="btn-green" onclick="addComingSoon()">פרסם הודעת בקרוב</button>
+        </section>
+
+        <div class="content-list">
+            <h3>🗑️ רשימת תכנים פעילה (מחיקה ועריכה)</h3>
+            <div id="adminList">טוען את מסד הנתונים...</div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
