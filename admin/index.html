@@ -2,38 +2,46 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | עולם של תוכן</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
+    <title>ZOVEX | פאנל ניהול</title>
+    <script>
+        // חסימת כניסה ישירה לכתובת
+        if (document.referrer === "" || !document.referrer.includes(window.location.hostname)) {
+            document.body.innerHTML = "<h1 style='text-align:center; color:red; margin-top:50px;'>גישה חסומה - יש להתחבר מדף הבית</h1>";
+            setTimeout(() => { window.location.href = "../index.html"; }, 2000);
+        }
+    </script>
+    <style>
+        body { font-family: 'Heebo', sans-serif; background: #f0f2f5; padding: 20px; direction: rtl; }
+        .box { max-width: 450px; margin: 40px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h2 { text-align: center; color: #111; margin-top: 0; }
+        input, select, textarea { width: 100%; padding: 14px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: inherit; font-size: 15px; }
+        textarea { height: 100px; resize: none; }
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; cursor: pointer; font-weight: 900; font-size: 16px; margin-top: 15px; transition: 0.3s; }
+        .btn:hover { background: #e63600; }
+        .help-link { display: block; text-align: center; margin-bottom: 20px; color: #0066cc; font-size: 13px; text-decoration: none; font-weight: bold; }
+    </style>
 </head>
 <body>
-    <header class="header">
-        <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש... (1995 לניהול)">
-    </header>
-
-    <div class="soon-banner" id="soonList"></div>
-
-    <div class="cats">
-        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
-        <button class="cat-btn" onclick="filterCat('מצוייר')">מצוייר</button>
-        <button class="cat-btn" onclick="filterCat('פעולה')">פעולה</button>
+    <div class="box">
+        <h2>הוספת תוכן ל-ZOVEX</h2>
+        <a href="https://imgbb.com/" target="_blank" class="help-link">📸 לחץ כאן להעלאת תמונה מהטלפון (והעתק לינק)</a>
+        
+        <input type="text" id="vLink" placeholder="קישור לסרט (Drive / YouTube / Embed)">
+        <input type="text" id="vName" placeholder="שם הסרט / סדרה">
+        <textarea id="vDesc" placeholder="תקציר העלילה (יופיע בדף הסרט)..."></textarea>
+        
+        <select id="vCategory">
+            <option value="פעולה">פעולה</option>
+            <option value="מצוייר">מצוייר</option>
+            <option value="דרמה">דרמה</option>
+            <option value="קומדיה">קומדיה</option>
+        </select>
+        
+        <input type="text" id="vPoster" placeholder="לינק לתמונה (פוסטר)">
+        
+        <button class="btn" onclick="saveContent()">+ פרסם סרט באתר</button>
     </div>
 
-    <div id="videoModal" class="video-modal" onclick="closePlayer()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="close-btn" onclick="closePlayer()">&times;</span>
-            <div id="playerContainer"></div>
-            <h2 id="playingTitle" style="color:white; padding:15px; margin:0; font-size:18px;"></h2>
-        </div>
-    </div>
-
-    <main id="movieGrid" class="movie-grid"></main>
-
-    <a href="https://t.me/YOUR_USER" class="tg-float">💬 עזרה בטלגרם</a>
-
-    <script src="assets/data.js"></script>
-    <script src="assets/app.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>
