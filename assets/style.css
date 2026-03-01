@@ -1,22 +1,66 @@
-:root { --main-color: #ff3d00; --bg-dark: #0a0a0b; --card-bg: #161618; }
-body { background: var(--bg-dark); color: white; font-family: 'Heebo', sans-serif; margin: 0; padding: 0; direction: rtl; }
+:root { 
+    --main-red: #ff0000; 
+    --bg-blue: #12192c; /* הצבע הכחול מהתמונה שלך */
+    --card-bg: #1c253d; 
+    --text-color: #ffffff;
+}
+
+body { 
+    background-color: var(--bg-blue); 
+    color: var(--text-color); 
+    font-family: 'Heebo', sans-serif; 
+    margin: 0; 
+    direction: rtl; 
+}
+
 .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-header { padding: 20px 0; border-bottom: 1px solid #222; position: sticky; top: 0; background: rgba(10,10,11,0.9); z-index: 100; }
-.logo { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
-.logo span { color: var(--main-color); }
+header { 
+    padding: 20px 0; 
+    background: rgba(18, 25, 44, 0.9); 
+    border-bottom: 2px solid var(--main-red); 
+    sticky; top: 0; z-index: 100; 
+}
 
-.search-wrapper { position: relative; }
-#mainSearch { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #1c1c1e; color: white; }
+.logo { font-size: 32px; font-weight: 900; }
+.logo span { color: var(--main-red); }
 
-.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 25px; padding: 40px 0; }
-.card { background: var(--card-bg); border-radius: 12px; overflow: hidden; transition: 0.3s; cursor: pointer; border: 1px solid #222; }
-.card:hover { transform: scale(1.05); border-color: var(--main-color); }
-.card img { width: 100%; height: 240px; object-fit: cover; }
-.card-info { padding: 12px; text-align: center; }
+#mainSearch { 
+    width: 250px; 
+    padding: 10px; 
+    border-radius: 5px; 
+    border: 1px solid #333; 
+    background: #0f1423; 
+    color: white; 
+}
 
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center; }
-.modal-content { width: 95%; max-width: 900px; position: relative; }
-.video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; overflow: hidden; }
+.movie-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 20px; 
+    padding: 40px 0; 
+}
+
+.card { 
+    background: var(--card-bg); 
+    border-radius: 10px; 
+    overflow: hidden; 
+    transition: 0.3s; 
+    cursor: pointer; 
+    border: 1px solid #2a3553;
+}
+
+.card:hover { transform: scale(1.05); border-color: var(--main-red); }
+.card img { width: 100%; height: 260px; object-fit: cover; }
+.card-info { padding: 10px; text-align: center; font-weight: bold; }
+
+/* נגן צף */
+.modal { 
+    display: none; position: fixed; inset: 0; 
+    background: rgba(0,0,0,0.9); z-index: 1000; 
+    align-items: center; justify-content: center; 
+}
+.modal-content { width: 90%; max-width: 900px; position: relative; }
+.video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden; }
 iframe { width: 100%; height: 100%; border: none; }
-.close-btn { position: absolute; top: -45px; left: 0; color: white; font-size: 40px; cursor: pointer; }
+.close-btn { position: absolute; top: -40px; left: 0; color: white; font-size: 35px; cursor: pointer; }
