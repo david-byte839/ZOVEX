@@ -2,69 +2,150 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZOVEX | Official</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        :root { --accent: #ff3d00; --bg: #ffffff; }
+        body { font-family: 'Heebo', sans-serif; direction: rtl; margin: 0; background: var(--bg); color: #333; }
+        
+        header { padding: 20px; text-align: center; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 100; }
+        .glow-logo { font-size: 35px; font-weight: 900; text-decoration: none; color: #000; }
+        .glow-logo span { color: var(--accent); }
+        
+        /* שורת חיפוש תמימה לחלוטין */
+        .search-box { width: 90%; max-width: 400px; padding: 12px; border-radius: 25px; border: 1px solid #ddd; margin-top: 15px; outline: none; text-align: center; font-family: inherit; }
+
+        .categories-bar { display: flex; gap: 10px; padding: 15px; overflow-x: auto; justify-content: center; flex-wrap: wrap; }
+        .cat-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid #eee; background: #f9f9f9; cursor: pointer; font-weight: bold; }
+        .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .main-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; padding: 20px; }
+        .card { cursor: pointer; text-align: center; transition: 0.3s; }
+        .card img { width: 100%; height: 210px; border-radius: 15px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .card:hover { transform: scale(1.03); }
+        .card-title { font-weight: bold; margin-top: 10px; font-size: 15px; }
+
+        /* נגן */
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000; }
+        .player-box { width: 100%; max-width: 800px; margin: 0 auto; background: #fff; height: 100vh; overflow-y: auto; }
+        iframe { width: 100%; aspect-ratio: 16/9; border: none; background: #000; }
+
+        /* פאנל אדמין סודי */
+        .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; }
+        .admin-content { background: #fff; padding: 25px; border-radius: 20px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: inherit; }
+        .admin-btn { width: 100%; padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    </style>
 </head>
 <body>
 
 <header>
-    <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a><br>
-    <input type="text" class="minimal-search" id="searchBar" placeholder="חפש תוכן... (ADMIN לניהול)">
-    <div class="categories-bar" id="categoriesBar"></div>
+    <a href="#" class="glow-logo">ZO<span>V</span>EX</a><br>
+    <input type="text" class="search-box" id="mainSearch" placeholder="חפש סרטים או סדרות...">
+    <div id="catContainer" class="categories-bar"></div>
 </header>
 
-<main>
-    <div class="cards-row" id="contentRow"></div>
-</main>
+<main id="movieGrid" class="main-grid"></main>
 
-<div class="player-overlay" id="playerOverlay">
-    <div class="player-container">
-        <button class="close-player" onclick="closePlayer()">✕ סגור</button>
-        <div id="videoContainer"></div>
-        <div class="player-content">
-            <h2 id="displayTitle"></h2>
-            <div id="episodesList" class="series-episodes-container"></div>
-        </div>
+<div id="playerOverlay" class="overlay">
+    <div class="player-box">
+        <button onclick="closePlayer()" style="padding:15px; cursor:pointer; background:none; border:none; font-size:18px;">✕ סגור</button>
+        <div id="videoArea"></div>
+        <div style="padding:20px;"><h2 id="pTitle"></h2></div>
     </div>
 </div>
 
-<div id="adminOverlay" class="admin-modal">
-    <div class="admin-box">
-        <h3>ניהול ZOVEX</h3>
-        <div class="admin-tabs">
-            <button onclick="switchTab('add')">הוספה</button>
-            <button onclick="switchTab('cats')">קטגוריות</button>
-            <button onclick="switchTab('manage')">ניהול קיים</button>
-        </div>
+<div id="adminModal" class="admin-modal">
+    <div class="admin-content">
+        <h3 style="margin-top:0;">ניהול מערכת ZOVEX</h3>
         
-        <div id="tabAdd">
-            <input type="text" id="adminName" placeholder="שם הכותר">
-            <select id="adminType"><option value="movie">סרט</option><option value="series">סדרה</option></select>
-            <select id="adminCatSelect"></select>
-            <input type="text" id="adminPoster" placeholder="קישור לתמונה">
-            <textarea id="adminData" placeholder="לינק לוידאו (או פרקים במבנה: שם|לינק)"></textarea>
-            <button class="save-btn" onclick="saveNewContent()">שמור תוכן</button>
+        <label style="font-size:12px;">הוספת קטגוריה:</label>
+        <div style="display:flex; gap:5px; margin-bottom:15px;">
+            <input type="text" id="newCat" placeholder="שם הקטגוריה" style="margin:0;">
+            <button onclick="addCat()" style="padding:10px; border-radius:10px; border:none; background:#eee; cursor:pointer;">+</button>
         </div>
 
-        <div id="tabCats" style="display:none;">
-            <input type="text" id="newCatName" placeholder="שם קטגוריה חדשה">
-            <button class="save-btn" onclick="addCategory()">הוסף קטגוריה</button>
-            <div id="catsListAdmin" class="manage-list"></div>
-        </div>
-
-        <div id="tabManage" style="display:none;">
-            <div id="manageItemsList" class="manage-list"></div>
-            <button onclick="clearAllData()" style="color:red; background:none; border:none; margin-top:15px; cursor:pointer; width:100%;">⚠️ מחק את כל האתר</button>
-        </div>
+        <label style="font-size:12px;">הוספת תוכן:</label>
+        <input type="text" id="tit" placeholder="שם הסרט/סדרה">
+        <select id="catSel"></select>
+        <input type="text" id="pos" placeholder="קישור לתמונת פוסטר">
+        <input type="text" id="lnk" placeholder="קישור לוידאו (Embed)">
         
-        <button onclick="closeAdmin()" class="cancel-btn">סגור X</button>
+        <button class="admin-btn" onclick="addItem()">שמור והצג באתר</button>
+        <button onclick="closeAdmin()" style="width:100%; background:none; color:#666; border:none; margin-top:10px; cursor:pointer;">יציאה</button>
     </div>
 </div>
 
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/admin.js"></script>
+<script>
+    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
+    let cats = JSON.parse(localStorage.getItem('zv_cats')) || [];
+
+    function render() {
+        const catBox = document.getElementById('catContainer');
+        catBox.innerHTML = cats.map(c => `<button class="cat-btn" onclick="filterByCat('${c}')">${c}</button>`).join('');
+        
+        const grid = document.getElementById('movieGrid');
+        grid.innerHTML = '';
+        
+        db.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<img src="${item.poster}"><div class="card-title">${item.name}</div>`;
+            card.onclick = () => openPlayer(item);
+            grid.appendChild(card);
+        });
+    }
+
+    function addItem() {
+        const name = document.getElementById('tit').value;
+        const poster = document.getElementById('pos').value;
+        const link = document.getElementById('lnk').value;
+        const category = document.getElementById('catSel').value;
+        if(!name || !poster || !category) return alert("חסרים פרטים לפרסום!");
+        
+        db.push({ name, poster, link, category });
+        localStorage.setItem('zv_db', JSON.stringify(db));
+        render(); closeAdmin();
+    }
+
+    function addCat() {
+        const c = document.getElementById('newCat').value;
+        if(c && !cats.includes(c)) { 
+            cats.push(c); 
+            localStorage.setItem('zv_cats', JSON.stringify(cats)); 
+            document.getElementById('newCat').value = '';
+            updateCatsDropdown(); 
+            render();
+        }
+    }
+
+    function updateCatsDropdown() {
+        document.getElementById('catSel').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function openPlayer(item) {
+        document.getElementById('pTitle').innerText = item.name;
+        let url = item.link;
+        if(url.includes('drive.google.com')) url = url.replace('/view', '/preview');
+        document.getElementById('videoArea').innerHTML = `<iframe src="${url}" allowfullscreen></iframe>`;
+        document.getElementById('playerOverlay').style.display = 'block';
+    }
+
+    function closePlayer() { document.getElementById('playerOverlay').style.display = 'none'; document.getElementById('videoArea').innerHTML = ''; }
+
+    // זיהוי הקוד הסודי בחיפוש
+    document.getElementById('mainSearch').addEventListener('input', (e) => {
+        if(e.target.value.toUpperCase() === 'ADMIN') {
+            e.target.value = ''; // מנקה את החיפוש מיד
+            document.getElementById('adminModal').style.display = 'flex';
+            updateCatsDropdown();
+        }
+    });
+
+    function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+    window.onload = render;
+</script>
+
 </body>
 </html>
