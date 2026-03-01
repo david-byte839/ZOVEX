@@ -3,25 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | עולם של תוכן</title>
+    <title>ZOVEX | צפייה ישירה</title>
     <link rel="stylesheet" href="assets/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="header">
         <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
+        <input type="text" id="mainSearch" placeholder="חיפוש...">
     </header>
-
-    <div class="cats">
-        <button class="cat-btn" onclick="filterCat('all')">הכל</button>
-        <button class="cat-btn" onclick="filterCat('מצוייר')">מצוייר</button>
-        <button class="cat-btn" onclick="filterCat('פעולה')">פעולה</button>
-        <button class="cat-btn" onclick="filterCat('דרמה')">דרמה</button>
+    <div id="soonSection" class="soon-container" style="display:none;">
+        <h3 class="soon-title">בקרוב</h3>
+        <div id="soonList" class="soon-list"></div>
     </div>
-
     <main id="movieGrid" class="movie-grid"></main>
-
     <div id="moviePage" class="movie-page">
         <span class="back-btn" onclick="closePage()">✕</span>
         <img id="pageImg" class="hero-img">
@@ -31,14 +25,10 @@
             <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
         </div>
     </div>
-
     <div id="videoModal" class="video-modal">
         <span class="close-player" onclick="closePlayer()">✕</span>
         <div id="playerContainer" class="player-container"></div>
     </div>
-
-    <a href="https://t.me/YOUR_USER" class="tg-float">💬 עזרה בטלגרם</a>
-
     <script src="assets/app.js"></script>
 </body>
 </html>
