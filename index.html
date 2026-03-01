@@ -2,33 +2,34 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | AI Streaming</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
+    <title>ZOVEX | AI Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-    <header>
-        <a href="#" class="glow-logo">ZO<span>V</span>EX</a><br>
-        <input type="text" class="search-box" id="mainSearch" placeholder="חפש סרטים או סדרות...">
-    </header>
+    <div class="admin-container">
+        <h1>פאנל ניהול ZOVEX <span>AI</span></h1>
+        <p id="status-text">המערכת מוכנה לבדיקת תוכן</p>
 
-    <main id="movieGrid" class="main-grid">
-        </main>
-
-    <div id="adminModal" class="admin-modal">
-        <div class="admin-content">
-            <h3>ניהול ZOVEX (בדיקת Gemini)</h3>
-            <div id="aiStatus"></div>
-            <input type="text" id="tit" placeholder="שם הסרט/סדרה">
-            <input type="text" id="pos" placeholder="קישור לתמונה (Direct Link)">
-            <input type="text" id="lnk" placeholder="קישור לוידאו (Google Drive/YT)">
-            <button class="admin-btn" id="saveBtn" onclick="addItemWithAI()">שמור בבדיקת AI</button>
-            <button onclick="closeAdmin()" style="width:100%; background:none; color:#666; border:none; margin-top:10px; cursor:pointer;">ביטול</button>
+        <div class="input-group">
+            <input type="text" id="movie-name" placeholder="שם הסרט/סדרה">
+            <input type="text" id="movie-poster" placeholder="קישור ישיר לתמונה (Direct Link)">
+            <input type="text" id="movie-link" placeholder="קישור לוידאו (Google Drive / YouTube)">
+            <select id="movie-cat">
+                <option value="כללי">קטגוריה: כללי</option>
+                <option value="סרטים">סרטים</option>
+                <option value="סדרות">סדרות</option>
+                <option value="אנימה">אנימה</option>
+            </select>
         </div>
+
+        <button id="check-btn" onclick="processWithAI()">בדוק ושמור עם Gemini</button>
+        
+        <div id="ai-response"></div>
+        <a href="../index.html" class="back-link">חזרה לאתר הצפייה</a>
     </div>
 
-    <script src="assets/app.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>
