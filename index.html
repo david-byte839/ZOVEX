@@ -10,8 +10,8 @@
 <body>
 
 <header>
-    <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a>
-    <input type="text" class="minimal-search" id="searchBar" placeholder="חפש תוכן...">
+    <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a><br>
+    <input type="text" class="minimal-search" id="searchBar" placeholder="חפש תוכן... (ADMIN לניהול)">
     <div class="categories-bar" id="categoriesBar"></div>
 </header>
 
@@ -21,14 +21,10 @@
 
 <div class="player-overlay" id="playerOverlay">
     <div class="player-container">
-        <button class="close-player" onclick="closePlayer()">×</button>
+        <button class="close-player" onclick="closePlayer()">✕ סגור</button>
         <div id="videoContainer"></div>
         <div class="player-content">
-            <div class="content-header">
-                <img id="displayPoster" src="" class="mini-poster">
-                <h2 id="displayTitle"></h2>
-            </div>
-            <div class="description-box"><p id="displayDesc"></p></div>
+            <h2 id="displayTitle"></h2>
             <div id="episodesList" class="series-episodes-container"></div>
         </div>
     </div>
@@ -38,9 +34,9 @@
     <div class="admin-box">
         <h3>ניהול ZOVEX</h3>
         <div class="admin-tabs">
-            <button id="tabBtnAdd" onclick="switchTab('add')">הוספה/עריכה</button>
-            <button id="tabBtnManage" onclick="switchTab('manage')">ניהול קיים</button>
-            <button id="tabBtnCats" onclick="switchTab('cats')">קטגוריות</button>
+            <button onclick="switchTab('add')">הוספה</button>
+            <button onclick="switchTab('cats')">קטגוריות</button>
+            <button onclick="switchTab('manage')">ניהול קיים</button>
         </div>
         
         <div id="tabAdd">
@@ -48,31 +44,27 @@
             <select id="adminType"><option value="movie">סרט</option><option value="series">סדרה</option></select>
             <select id="adminCatSelect"></select>
             <input type="text" id="adminPoster" placeholder="קישור לתמונה">
-            <textarea id="adminDesc" placeholder="תיאור..."></textarea>
-            <textarea id="adminData" placeholder="קישור/קוד/פרקים (שם|קישור)"></textarea>
-            <button id="saveBtn" onclick="saveNewContent()">שמור תוכן</button>
-        </div>
-
-        <div id="tabManage" style="display:none;">
-            <input type="text" id="adminSearchInput" placeholder="חפש לעריכה..." oninput="searchInAdmin()">
-            <div id="manageItemsList" class="manage-list"></div>
+            <textarea id="adminData" placeholder="לינק לוידאו (או פרקים במבנה: שם|לינק)"></textarea>
+            <button class="save-btn" onclick="saveNewContent()">שמור תוכן</button>
         </div>
 
         <div id="tabCats" style="display:none;">
             <input type="text" id="newCatName" placeholder="שם קטגוריה חדשה">
-            <button onclick="addCategory()">הוסף קטגוריה</button>
+            <button class="save-btn" onclick="addCategory()">הוסף קטגוריה</button>
             <div id="catsListAdmin" class="manage-list"></div>
         </div>
+
+        <div id="tabManage" style="display:none;">
+            <div id="manageItemsList" class="manage-list"></div>
+            <button onclick="clearAllData()" style="color:red; background:none; border:none; margin-top:15px; cursor:pointer; width:100%;">⚠️ מחק את כל האתר</button>
+        </div>
         
-        <button onclick="closeAdmin()" class="cancel">סגור X</button>
+        <button onclick="closeAdmin()" class="cancel-btn">סגור X</button>
     </div>
 </div>
-
-<div class="fab-btn" onclick="window.open('https://t.me/ZOVE8', '_blank')">💬</div>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/admin.js"></script>
 </body>
 </html>
-
