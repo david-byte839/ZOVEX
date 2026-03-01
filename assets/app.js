@@ -49,7 +49,7 @@ function openDetails(name) {
         const seasons = [...new Set(items.map(i => i.season))].sort((a, b) => a - b);
         let html = `
             <div id="seriesControls" style="margin-top:20px;">
-                <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:15px; border-radius:20px; font-weight:bold; font-size:18px; border:2px solid #ff3d00; background: white;">
+                <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:15px; border-radius:20px; font-weight:bold; font-size:18px; border:2px solid #ff3d00; background: white; color: #333;">
                     ${seasons.map(s => `<option value="${s}">עונה ${s}</option>`).join('')}
                 </select>
                 <div id="episodesList" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-top:15px;"></div>
@@ -75,22 +75,30 @@ function loadEpisodes(name) {
 
 function playVideo(link) {
     const container = document.getElementById('playerContainer');
-    container.innerHTML = ''; // ניקוי הנגן הקודם
+    container.innerHTML = ''; 
+    let embedUrl = "";
 
-    // בדיקה אם הקישור הוא קוד הטמעה של Rumble (מזהה לפי v...)
-    if (link.includes('v') && !link.includes('http')) {
+    // תמיכה ב-Dailymotion
+    if (link.includes('dailymotion.com')) {
+        const videoId = link.split('/').pop();
+        embedUrl = `https://www.dailymotion.com/embed/video/${videoId}?autoplay=1`;
+        container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
+    } 
+    // תמיכה ב-Rumble
+    else if (link.startsWith('v') && !link.includes('http')) {
         const rumbleDivId = "rumble_" + link;
         container.innerHTML = `<div id="${rumbleDivId}"></div>`;
-        
-        // יצירת הסקריפט של Rumble מחדש
         !function(r,u,m,b,l,e){r._Rumble=b,r[b]||(r[b]=function(){(r[b]._=r[b]._||[]).push(arguments);if(r[b]._.length==1){l=u.createElement(m),e=u.getElementsByTagName(m)[0],l.async=1,l.src="https://rumble.com/embedJS/u4oqpwm"+(arguments[1].video?'.'+arguments[1].video:'')+"/?url="+encodeURIComponent(location.href)+"&args="+encodeURIComponent(JSON.stringify([].slice.apply(arguments))),e.parentNode.insertBefore(l,e)}})}(window, document, "script", "Rumble");
-        
         window.Rumble("play", {"video": link, "div": rumbleDivId});
-    } else {
-        // אם זה קישור רגיל (גוגל דרייב וכד')
-        let embedUrl = link;
-        if (link.includes('drive.google.com')) embedUrl = link.replace('/view', '/preview');
+    }
+    // תמיכה ב-Google Drive
+    else if (link.includes('drive.google.com')) {
+        embedUrl = link.replace('/view', '/preview');
         container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
+    }
+    // קישור רגיל אחר
+    else {
+        container.innerHTML = `<iframe src="${link}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     }
     
     document.getElementById('videoModal').style.display = 'flex';
