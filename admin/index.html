@@ -3,57 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | ניהול מתקדם</title>
+    <title>ZOVEX | לוח בקרה</title>
     <style>
-        body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; margin: 0; padding: 20px; direction: rtl; }
+        body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; direction: rtl; }
         .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; margin: 100px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        #adminPanel { display: none; max-width: 600px; margin: auto; }
-        
-        .section-box { background: white; color: #333; padding: 25px; border-radius: 30px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-top: 6px solid #ff3d00; }
-        .section-box.soon { border-top-color: #007bff; } /* צבע כחול לקטגוריית בקרוב */
-        
-        h2 { margin-top: 0; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+        .admin-nav { display: none; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .nav-btn { background: #1e293b; color: white; border: none; padding: 12px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .nav-btn.active { background: #ff3d00; }
+        .panel { display: none; background: white; color: #333; padding: 25px; border-radius: 30px; max-width: 500px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         input, textarea { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 20px; box-sizing: border-box; font-size: 16px; background: #f9f9f9; outline: none; }
-        
-        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; transition: 0.3s; }
-        .btn.soon-btn { background: #007bff; }
-        
-        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f4f4f4; padding: 12px 20px; margin-top: 10px; border-radius: 20px; }
-        .del-btn { background: #ff3d00; color: white; border: none; padding: 8px 15px; border-radius: 12px; cursor: pointer; }
-        .reset-btn { background: none; color: #94a3b8; border: none; width: 100%; margin-top: 20px; cursor: pointer; font-size: 13px; }
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; margin-top: 10px; }
+        .item-list { margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; }
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f4f4f4; padding: 10px 15px; margin-top: 5px; border-radius: 15px; font-size: 14px; color: #333; }
+        .del-btn { background: #ff3d00; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
     </style>
 </head>
 <body>
 
     <div id="loginSection" class="login-card">
-        <h2 style="color:#ff3d00; justify-content:center;">ZOVEX ADMIN</h2>
+        <h2 style="color:#ff3d00">ZOVEX ADMIN</h2>
         <input type="password" id="passInput" placeholder="סיסמה">
-        <button class="btn" onclick="checkPass()">כניסה למערכת</button>
+        <button class="btn" onclick="checkPass()">כניסה</button>
     </div>
 
-    <div id="adminPanel">
-        
-        <div class="section-box soon">
-            <h2>⏳ ניהול "בקרוב"</h2>
-            <p style="font-size: 14px; color: #666;">סרטים שיופיעו בפס הגלילה העליון באתר</p>
-            <input type="text" id="soonName" placeholder="שם הסרט (בקרוב)">
-            <input type="text" id="soonPoster" placeholder="קישור לפוסטר">
-            <button class="btn soon-btn" onclick="addContent('soon')">+ הוסף ל"בקרוב"</button>
-            <div id="soonListContainer"></div>
-        </div>
+    <div id="adminNav" class="admin-nav">
+        <button class="nav-btn active" onclick="showPanel('movies', this)">🎬 סרטים</button>
+        <button class="nav-btn" onclick="showPanel('series', this)">📺 סדרות</button>
+        <button class="nav-btn" onclick="showPanel('soon', this)">⏳ בקרוב</button>
+    </div>
 
-        <div class="section-box">
-            <h2>🎬 הוספת תוכן ראשי</h2>
-            <p style="font-size: 14px; color: #666;">סרטים שיופיעו בגלריה הראשית לצפייה</p>
-            <input type="text" id="vName" placeholder="שם הסרט">
-            <input type="text" id="vLink" placeholder="קישור לצפייה (Drive/Embed)">
-            <textarea id="vDesc" rows="2" placeholder="תקציר קצר..."></textarea>
-            <input type="text" id="vPoster" placeholder="קישור לפוסטר">
-            <button class="btn" onclick="addContent('active')">+ פרסם באתר</button>
-            <div id="mainListContainer"></div>
-        </div>
+    <div id="panel-movies" class="panel" style="display:none;">
+        <h3>ניהול סרטים</h3>
+        <input type="text" id="mName" placeholder="שם הסרט">
+        <input type="text" id="mLink" placeholder="קישור לצפייה">
+        <input type="text" id="mPoster" placeholder="קישור לפוסטר">
+        <input type="text" id="mCollection" placeholder="שם הסדרה (למשל: המיניונים)">
+        <textarea id="mDesc" placeholder="תקציר..."></textarea>
+        <button class="btn" onclick="addItem('movie')">הוסף סרט</button>
+        <div id="list-movies" class="item-list"></div>
+    </div>
 
-        <button class="reset-btn" onclick="if(confirm('למחוק הכל?')) {localStorage.clear(); location.reload();}">ניקוי זיכרון כללי (Reset)</button>
+    <div id="panel-series" class="panel" style="display:none;">
+        <h3>ניהול סדרות</h3>
+        <input type="text" id="sName" placeholder="שם הסדרה">
+        <input type="text" id="sPoster" placeholder="קישור לפוסטר">
+        <button class="btn" style="background:#007bff" onclick="addItem('series')">הוסף סדרה</button>
+        <div id="list-series" class="item-list"></div>
+    </div>
+
+    <div id="panel-soon" class="panel" style="display:none;">
+        <h3>ניהול בקרוב</h3>
+        <input type="text" id="soonName" placeholder="שם הסרט/סדרה">
+        <input type="text" id="soonPoster" placeholder="קישור לפוסטר">
+        <button class="btn" style="background:#6366f1" onclick="addItem('soon')">הוסף לבקרוב</button>
+        <div id="list-soon" class="item-list"></div>
     </div>
 
     <script src="admin.js"></script>
@@ -61,9 +64,17 @@
         function checkPass() {
             if(document.getElementById('passInput').value === 'Zvx@Master99') {
                 document.getElementById('loginSection').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                renderLists();
-            } else { alert("סיסמה שגויה!"); }
+                document.getElementById('adminNav').style.display = 'flex';
+                document.getElementById('panel-movies').style.display = 'block';
+                renderAll();
+            } else { alert("סיסמה שגויה"); }
+        }
+
+        function showPanel(type, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + type).style.display = 'block';
+            btn.classList.add('active');
         }
     </script>
 </body>
