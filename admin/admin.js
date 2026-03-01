@@ -1,27 +1,29 @@
 window.onload = renderAdminList;
+
 function renderAdminList() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const list = document.getElementById('adminList');
-    list.innerHTML = db.map(m => `
+    list.innerHTML = '<h4 style="margin-top:20px;">סרטים קיימים:</h4>' + db.map(m => `
         <div class="movie-item">
-            <span>${m.name} ${m.status==='soon'?'(בקרוב)':''}</span>
+            <span>${m.name}</span>
             <div>
                 <button class="edit-btn" onclick="editMovie('${m.id}')">ערוך</button>
                 <button class="del-btn" onclick="deleteMovie('${m.id}')">מחק</button>
             </div>
         </div>`).join('');
 }
+
 function saveContent() {
     const id = document.getElementById('editId').value || Date.now().toString();
     const movie = {
-        id,
+        id: id,
         name: document.getElementById('vName').value,
         link: document.getElementById('vLink').value,
         description: document.getElementById('vDesc').value,
         poster: document.getElementById('vPoster').value,
         status: document.getElementById('vSoon').checked ? 'soon' : 'active'
     };
-    if(!movie.name || !movie.poster) return alert("מלא שם ופוסטר!");
+    if(!movie.name || !movie.poster) return alert("מלא שם ופוסטר");
     let db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const idx = db.findIndex(m => m.id === id);
     if(idx > -1) db[idx] = movie; else db.push(movie);
@@ -29,6 +31,7 @@ function saveContent() {
     resetForm();
     renderAdminList();
 }
+
 function editMovie(id) {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const m = db.find(x => x.id === id);
@@ -38,19 +41,19 @@ function editMovie(id) {
     document.getElementById('vDesc').value = m.description;
     document.getElementById('vPoster').value = m.poster;
     document.getElementById('vSoon').checked = (m.status === 'soon');
-    document.getElementById('submitBtn').innerText = "שמור שינויים";
-    document.getElementById('cancelBtn').style.display = "block";
+    document.getElementById('submitBtn').innerText = "עדכן";
 }
+
 function deleteMovie(id) {
     if(!confirm("למחוק?")) return;
     let db = JSON.parse(localStorage.getItem('zv_db')) || [];
     localStorage.setItem('zv_db', JSON.stringify(db.filter(m => m.id !== id)));
     renderAdminList();
 }
+
 function resetForm() {
     document.getElementById('editId').value = '';
     document.querySelectorAll('input, textarea').forEach(i => i.value = '');
     document.getElementById('vSoon').checked = false;
-    document.getElementById('submitBtn').innerText = "+ שמור ופרסם";
-    document.getElementById('cancelBtn').style.display = "none";
+    document.getElementById('submitBtn').innerText = "שמור ופרסם";
 }
