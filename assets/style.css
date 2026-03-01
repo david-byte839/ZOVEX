@@ -1,25 +1,45 @@
-body { font-family: 'Heebo', sans-serif; margin: 0; background: #ffffff; direction: rtl; }
-.header { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: white; z-index: 100; }
+:root { --main: #ff3d00; --bg: #ffffff; }
+body { background: var(--bg); font-family: 'Heebo', sans-serif; margin: 0; direction: rtl; overflow-x: hidden; width: 100%; }
+
+/* Header - נקי ומסודר */
+.header { padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: white; position: sticky; top: 0; z-index: 1000; box-sizing: border-box; }
 .logo { font-size: 24px; font-weight: 900; }
-.logo span { color: #ff3d00; }
-#mainSearch { padding: 8px 15px; border-radius: 20px; border: 1px solid #ddd; width: 40%; }
+.logo span { color: var(--main); }
+#mainSearch { padding: 10px 15px; border-radius: 25px; border: 1px solid #eee; background: #f9f9f9; outline: none; width: 140px; font-family: 'Heebo'; }
 
-.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 15px; }
-.card { border-radius: 15px; overflow: hidden; border: 1px solid #eee; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-.card img { width: 100%; height: 200px; object-fit: cover; }
-.card-info { padding: 8px; text-align: center; font-weight: bold; }
+/* Grid - גודל נורמלי שמתאים לכל מכשיר */
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; padding: 15px; }
+.card { border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); background: white; border: 1px solid #f0f0f0; transition: 0.3s; cursor: pointer; }
+.card img { width: 100%; height: 220px; object-fit: cover; }
+.card-info { padding: 12px; text-align: center; font-weight: bold; font-size: 14px; color: #333; }
 
-.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 500; overflow-y: auto; }
-.hero-img { width: 100%; height: 250px; object-fit: cover; }
-.back-btn { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.5); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-.details { padding: 20px; }
+/* Movie Page - דף פנימי */
+.movie-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; }
+.hero-img { width: 100%; height: 35vh; min-height: 250px; object-fit: cover; }
+.back-btn { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 20px; z-index: 2100; }
+.details { padding: 25px; max-width: 800px; margin: 0 auto; }
+.details h2 { font-size: 26px; margin: 0 0 10px 0; }
+.details p { line-height: 1.6; color: #555; font-size: 16px; }
 
-.episode-row { display: flex; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 12px; margin-bottom: 10px; cursor: pointer; }
-.episode-play-icon { color: #ff0000; margin-left: 10px; font-size: 18px; }
+/* כפתור צפייה לסרטים */
+.play-btn { background: var(--main); color: white; border: none; padding: 16px; width: 100%; border-radius: 18px; font-weight: bold; font-size: 18px; margin-top: 20px; cursor: pointer; display: block; }
 
-.video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1000; }
-.close-player { position: absolute; top: 15px; right: 15px; color: white; font-size: 30px; cursor: pointer; z-index: 1100; }
+/* עיצוב רשימת הפרקים לסדרות */
+#episodesList { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.episode-row { display: flex; align-items: center; background: #ffffff; border: 1px solid #eef2f6; border-radius: 16px; padding: 18px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: 0.2s; }
+.episode-row:active { transform: scale(0.98); background: #f9f9f9; }
+.episode-play-icon { color: #ff0000; font-size: 20px; margin-left: 15px; }
+.episode-number { font-weight: bold; color: #5c6b89; margin-left: 10px; font-size: 16px; }
+.episode-name { color: #1a202c; font-size: 16px; flex-grow: 1; text-align: right; }
+
+/* כפתור טלגרם צף */
+.tg-float { position: fixed; bottom: 25px; left: 25px; background: #229ED9; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4); z-index: 1500; }
+.tg-float img { width: 32px; height: 32px; }
+
+/* נגן וידאו */
+.video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; }
+.close-player { position: absolute; top: 20px; right: 20px; color: white; font-size: 35px; z-index: 3100; cursor: pointer; padding: 10px; }
 .player-container { width: 100%; height: 100%; }
 
-.tg-float { position: fixed; bottom: 20px; left: 20px; background: #229ED9; width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 200; }
-.tg-float img { width: 28px; }
+/* Select Box עיצוב */
+select { width: 100%; padding: 14px; border-radius: 15px; border: 1px solid #ddd; background: #fdfdfd; font-size: 16px; font-family: 'Heebo'; margin-top: 10px; }
