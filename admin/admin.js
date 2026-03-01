@@ -1,65 +1,55 @@
-window.onload = renderLists;
-
-function renderLists() {
+function renderAll() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     
-    // רשימת בקרוב
-    const soonList = document.getElementById('soonListContainer');
-    const soonItems = db.filter(m => m.status === 'soon');
-    soonList.innerHTML = soonItems.map(m => `
-        <div class="movie-item">
-            <span>🔵 ${m.name}</span>
-            <button class="del-btn" onclick="deleteItem('${m.id}')">מחק</button>
-        </div>`).join('');
+    // רשימת סרטים
+    document.getElementById('list-movies').innerHTML = db.filter(m => m.type === 'movie').map(m => `
+        <div class="movie-item"><span>🎥 ${m.name}</span><button class="del-btn" onclick="deleteItem('${m.id}')">מחיקה</button></div>
+    `).join('');
 
-    // רשימה ראשית
-    const mainList = document.getElementById('mainListContainer');
-    const mainItems = db.filter(m => m.status === 'active');
-    mainList.innerHTML = mainItems.map(m => `
-        <div class="movie-item">
-            <span>🎥 ${m.name}</span>
-            <button class="del-btn" onclick="deleteItem('${m.id}')">מחק</button>
-        </div>`).join('');
+    // רשימת סדרות
+    document.getElementById('list-series').innerHTML = db.filter(m => m.type === 'series').map(m => `
+        <div class="movie-item"><span>📺 ${m.name}</span><button class="del-btn" onclick="deleteItem('${m.id}')">מחיקה</button></div>
+    `).join('');
+
+    // רשימת בקרוב
+    document.getElementById('list-soon').innerHTML = db.filter(m => m.type === 'soon').map(m => `
+        <div class="movie-item"><span>⏳ ${m.name}</span><button class="del-btn" onclick="deleteItem('${m.id}')">מחיקה</button></div>
+    `).join('');
 }
 
-function addContent(type) {
-    let movie = {};
-    
-    if(type === 'soon') {
-        movie = {
-            id: Date.now().toString(),
-            name: document.getElementById('soonName').value,
-            poster: document.getElementById('soonPoster').value,
-            status: 'soon'
-        };
-        if(!movie.name || !movie.poster) return alert("מלא שם ופוסטר לבקרוב");
-        document.getElementById('soonName').value = '';
-        document.getElementById('soonPoster').value = '';
-    } else {
-        movie = {
-            id: Date.now().toString(),
-            name: document.getElementById('vName').value,
-            link: document.getElementById('vLink').value,
-            description: document.getElementById('vDesc').value,
-            poster: document.getElementById('vPoster').value,
-            status: 'active'
-        };
-        if(!movie.name || !movie.poster) return alert("מלא שם ופוסטר לסרט הראשי");
-        document.getElementById('vName').value = '';
-        document.getElementById('vLink').value = '';
-        document.getElementById('vDesc').value = '';
-        document.getElementById('vPoster').value = '';
+function addItem(type) {
+    let newItem = { id: Date.now().toString(), type: type };
+    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
+
+    if(type === 'movie') {
+        newItem.name = document.getElementById('mName').value;
+        newItem.link = document.getElementById('mLink').value;
+        newItem.poster = document.getElementById('mPoster').value;
+        newItem.collection = document.getElementById('mCollection').value;
+        newItem.description = document.getElementById('mDesc').value;
+    } else if(type === 'series') {
+        newItem.name = document.getElementById('sName').value;
+        newItem.poster = document.getElementById('sPoster').value;
+    } else if(type === 'soon') {
+        newItem.name = document.getElementById('soonName').value;
+        newItem.poster = document.getElementById('soonPoster').value;
     }
 
-    let db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    db.push(movie);
+    if(!newItem.name || !newItem.poster) return alert("חובה למלא שם וקישור לפוסטר");
+    
+    db.push(newItem);
     localStorage.setItem('zv_db', JSON.stringify(db));
-    renderLists();
+    renderAll();
+
+    // ניקוי שדות
+    document.querySelectorAll('input, textarea').forEach(i => {
+        if(i.id !== 'passInput') i.value = '';
+    });
 }
 
 function deleteItem(id) {
-    if(!confirm("למחוק?")) return;
+    if(!confirm("האם אתה בטוח שברצונך למחוק?")) return;
     let db = JSON.parse(localStorage.getItem('zv_db')) || [];
     localStorage.setItem('zv_db', JSON.stringify(db.filter(m => m.id !== id)));
-    renderLists();
+    renderAll();
 }
