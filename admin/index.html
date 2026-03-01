@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZOVEX | ניהול</title>
     <style>
-        body { font-family: 'Heebo', sans-serif; background: #fdfdfd; padding: 15px; direction: rtl; }
-        .box { max-width: 450px; margin: auto; background: white; padding: 20px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); border: 1px solid #eee; }
-        input, textarea { width: 100%; padding: 16px; margin: 10px 0; border: 1px solid #f0f0f0; border-radius: 20px; box-sizing: border-box; background: #f9f9f9; font-size: 16px; outline: none; }
-        .btn { background: #ff3d00; color: white; border: none; padding: 18px; width: 100%; border-radius: 20px; cursor: pointer; font-weight: 900; font-size: 17px; margin-top: 10px; }
-        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px; margin-top: 12px; border-radius: 20px; border: 1px solid #f0f0f0; }
-        .edit-btn { background: #007bff; color: white; border: none; padding: 10px 18px; border-radius: 15px; }
-        .del-btn { background: #ff3d00; color: white; border: none; padding: 10px 18px; border-radius: 15px; margin-right: 5px; }
-        .reset-btn { background: #eee; color: #666; border: none; padding: 12px; width: 100%; border-radius: 15px; margin-top: 30px; font-size: 13px; font-weight: bold; }
+        body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .login-card h2 { color: #ff3d00; font-weight: 900; margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 20px; box-sizing: border-box; font-size: 16px; outline: none; background: #f9f9f9; }
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; margin-top: 10px; }
+        #adminPanel { display: none; width: 90%; max-width: 450px; background: white; color: #333; padding: 25px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 15px; margin-top: 10px; border-radius: 20px; border: 1px solid #eee; }
+        .del-btn { background: #ff3d00; color: white; border: none; padding: 8px 15px; border-radius: 12px; font-weight: bold; }
+        .edit-btn { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 12px; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2 style="text-align:center;">ניהול ZOVEX</h2>
+
+    <div id="loginSection" class="login-card">
+        <h2>ZOVEX ADMIN</h2>
+        <input type="password" id="passInput" placeholder="סיסמה">
+        <button class="btn" onclick="checkPass()">כניסה לפאנל</button>
+    </div>
+
+    <div id="adminPanel">
+        <h2 style="text-align:center; color:#ff3d00;">ניהול תוכן</h2>
         <input type="hidden" id="editId">
         <input type="text" id="vName" placeholder="שם הסרט">
         <input type="text" id="vLink" placeholder="קישור צפייה">
@@ -26,11 +34,21 @@
         <label style="display:block; margin: 10px;"><input type="checkbox" id="vSoon"> בקרוב</label>
         <button id="submitBtn" class="btn" onclick="saveContent()">שמור ופרסם</button>
         <div id="adminList"></div>
-        <button class="reset-btn" onclick="clearData()">ניקוי סרטים תקועים (Reset)</button>
+        <button onclick="localStorage.clear(); location.reload();" style="margin-top:30px; width:100%; background:#eee; border:none; padding:12px; border-radius:15px; color:#666; font-weight:bold;">ניקוי זיכרון (Reset)</button>
     </div>
+
     <script src="admin.js"></script>
     <script>
-        function clearData() { if(confirm("למחוק הכל?")) { localStorage.clear(); location.reload(); } }
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if(pass === 'Zvx@Master99') {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                renderAdminList();
+            } else {
+                alert("סיסמה שגויה!");
+            }
+        }
     </script>
 </body>
 </html>
