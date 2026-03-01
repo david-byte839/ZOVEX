@@ -3,21 +3,27 @@ window.onload = () => { refreshSite(); };
 
 function refreshSite() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    const soonSection = document.getElementById('soonSection');
+    const grid = document.getElementById('movieGrid');
+    if(!grid) return;
+
+    // בקרוב
     const soonMovies = db.filter(m => m.type === 'soon');
-    if (soonSection) {
-        if (soonMovies.length > 0) {
+    const soonSection = document.getElementById('soonSection');
+    if(soonSection) {
+        if(soonMovies.length > 0) {
             soonSection.style.display = 'block';
             document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
         } else { soonSection.style.display = 'none'; }
     }
-    const grid = document.getElementById('movieGrid');
+
+    const mainContent = db.filter(m => m.type === 'movie' || m.type === 'series');
     const uniqueContent = [];
     const map = new Map();
-    db.filter(m => m.type === 'movie' || m.type === 'series').forEach(item => {
+    mainContent.forEach(item => {
         if (!map.has(item.name)) { map.set(item.name, true); uniqueContent.push(item); }
     });
-    if(grid) grid.innerHTML = uniqueContent.map(m => `
+
+    grid.innerHTML = uniqueContent.map(m => `
         <div class="card" onclick="openDetails('${m.name}')">
             <img src="${m.poster}">
             <div class="card-info">${m.name}</div>
@@ -29,25 +35,30 @@ function openDetails(name) {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const items = db.filter(m => m.name === name);
     currentContent = items[0];
+
     document.getElementById('pageImg').src = currentContent.poster;
     document.getElementById('pageTitle').innerText = currentContent.name;
     document.getElementById('pageDesc').innerText = currentContent.description || "";
+    
     const detailsDiv = document.querySelector('.details');
-    if (document.getElementById('seriesControls')) document.getElementById('seriesControls').remove();
-    if (detailsDiv.querySelector('.play-btn')) detailsDiv.querySelector('.play-btn').remove();
+    const oldControls = document.getElementById('seriesControls');
+    if(oldControls) oldControls.remove();
+    const oldBtn = detailsDiv.querySelector('.play-btn');
+    if(oldBtn) oldBtn.remove();
 
     if (currentContent.type === 'series') {
         const seasons = [...new Set(items.map(i => i.season))].sort((a,b) => a-b);
         detailsDiv.insertAdjacentHTML('beforeend', `
             <div id="seriesControls">
-                <select id="seasonSelect" onchange="loadEpisodes('${name}')">
+                <p style="font-weight:bold; margin: 15px 0 5px 0;">בחר עונה:</p>
+                <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:12px; border-radius:15px; border:1px solid #ddd; background:white; font-family:'Heebo';">
                     ${seasons.map(s => `<option value="${s}">עונה ${s}</option>`).join('')}
                 </select>
                 <div id="episodesList"></div>
             </div>`);
         loadEpisodes(name);
     } else {
-        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo('${currentContent.link}')">▶ צפה עכשיו</button>`);
+        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo('${currentContent.link}')">▶ צפייה ישירה</button>`);
     }
     document.getElementById('moviePage').style.display = 'block';
 }
@@ -56,17 +67,18 @@ function loadEpisodes(name) {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const selectedSeason = document.getElementById('seasonSelect').value;
     const episodes = db.filter(m => m.name === name && m.season === selectedSeason).sort((a,b) => a.episode - b.episode);
+    
     document.getElementById('episodesList').innerHTML = episodes.map(e => `
         <div class="episode-row" onclick="playVideo('${e.link}')">
             <span class="episode-play-icon">▶</span>
-            <span class="episode-number">${e.episode}</span>
+            <span class="episode-number">פרק ${e.episode}:</span>
             <span class="episode-name">${e.name}</span>
-        </div>`).join('');
+        </div>
+    `).join('');
 }
 
 function playVideo(link) {
     const container = document.getElementById('playerContainer');
-    container.innerHTML = ''; 
     let url = link;
     if (link.includes('drive.google.com')) url = link.replace('/view', '/preview');
     if (link.includes('dailymotion.com')) url = `https://www.dailymotion.com/embed/video/${link.split('/').pop()}?autoplay=1`;
