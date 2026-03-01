@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | לוח בקרה</title>
+    <title>ZOVEX | ניהול מתקדם</title>
     <style>
         body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; direction: rtl; }
-        .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; margin: 100px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; margin: 50px auto; }
         .admin-nav { display: none; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .nav-btn { background: #1e293b; color: white; border: none; padding: 12px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .nav-btn { background: #1e293b; color: white; border: none; padding: 12px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; }
         .nav-btn.active { background: #ff3d00; }
-        .panel { display: none; background: white; color: #333; padding: 25px; border-radius: 30px; max-width: 500px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        input, textarea { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 20px; box-sizing: border-box; font-size: 16px; background: #f9f9f9; outline: none; }
+        .panel { display: none; background: white; color: #333; padding: 20px; border-radius: 30px; max-width: 500px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #eee; border-radius: 15px; box-sizing: border-box; font-size: 16px; background: #f9f9f9; outline: none; }
         .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; margin-top: 10px; }
-        .item-list { margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; }
-        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f4f4f4; padding: 10px 15px; margin-top: 5px; border-radius: 15px; font-size: 14px; color: #333; }
+        .item-list { margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; max-height: 300px; overflow-y: auto; }
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f4f4f4; padding: 10px; margin-top: 5px; border-radius: 12px; font-size: 13px; color: #333; }
         .del-btn { background: #ff3d00; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+        h3 { color: #ff3d00; text-align: center; margin-top: 0; }
+        .row { display: flex; gap: 10px; }
     </style>
 </head>
 <body>
@@ -32,29 +34,37 @@
         <button class="nav-btn" onclick="showPanel('soon', this)">⏳ בקרוב</button>
     </div>
 
-    <div id="panel-movies" class="panel" style="display:none;">
+    <div id="panel-movies" class="panel">
         <h3>ניהול סרטים</h3>
         <input type="text" id="mName" placeholder="שם הסרט">
         <input type="text" id="mLink" placeholder="קישור לצפייה">
         <input type="text" id="mPoster" placeholder="קישור לפוסטר">
-        <input type="text" id="mCollection" placeholder="שם הסדרה (למשל: המיניונים)">
+        <input type="text" id="mCollection" placeholder="שם סדרה/מותג (לקישור סרטים)">
         <textarea id="mDesc" placeholder="תקציר..."></textarea>
         <button class="btn" onclick="addItem('movie')">הוסף סרט</button>
         <div id="list-movies" class="item-list"></div>
     </div>
 
-    <div id="panel-series" class="panel" style="display:none;">
-        <h3>ניהול סדרות</h3>
-        <input type="text" id="sName" placeholder="שם הסדרה">
-        <input type="text" id="sPoster" placeholder="קישור לפוסטר">
-        <button class="btn" style="background:#007bff" onclick="addItem('series')">הוסף סדרה</button>
+    <div id="panel-series" class="panel">
+        <h3>ניהול סדרות ופרקים</h3>
+        <input type="text" id="sName" placeholder="שם הסדרה (למשל: דברים מוזרים)">
+        <input type="text" id="sPoster" placeholder="קישור לפוסטר הסדרה">
+        <div style="background: #fff5f2; padding: 15px; border-radius: 20px; border: 1px solid #ffe0d6; margin-top: 10px;">
+            <p style="margin:0 0 10px 0; font-weight:bold; font-size:14px;">הוספת פרק:</p>
+            <div class="row">
+                <input type="number" id="sSeason" placeholder="עונה">
+                <input type="number" id="sEpisode" placeholder="פרק">
+            </div>
+            <input type="text" id="sLink" placeholder="קישור לפרק (Drive)">
+        </div>
+        <button class="btn" style="background:#007bff" onclick="addItem('series')">שמור פרק לסדרה</button>
         <div id="list-series" class="item-list"></div>
     </div>
 
-    <div id="panel-soon" class="panel" style="display:none;">
+    <div id="panel-soon" class="panel">
         <h3>ניהול בקרוב</h3>
-        <input type="text" id="soonName" placeholder="שם הסרט/סדרה">
-        <input type="text" id="soonPoster" placeholder="קישור לפוסטר">
+        <input type="text" id="soonName" placeholder="שם">
+        <input type="text" id="soonPoster" placeholder="פוסטר">
         <button class="btn" style="background:#6366f1" onclick="addItem('soon')">הוסף לבקרוב</button>
         <div id="list-soon" class="item-list"></div>
     </div>
@@ -69,7 +79,6 @@
                 renderAll();
             } else { alert("סיסמה שגויה"); }
         }
-
         function showPanel(type, btn) {
             document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
