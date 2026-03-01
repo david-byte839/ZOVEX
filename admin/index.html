@@ -3,51 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | ניהול</title>
+    <title>ZOVEX | ניהול מתקדם</title>
     <style>
-        body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .login-card h2 { color: #ff3d00; font-weight: 900; margin-bottom: 20px; }
-        input, textarea { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 20px; box-sizing: border-box; font-size: 16px; outline: none; background: #f9f9f9; }
-        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; margin-top: 10px; }
-        #adminPanel { display: none; width: 90%; max-width: 450px; background: white; color: #333; padding: 25px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 15px; margin-top: 10px; border-radius: 20px; border: 1px solid #eee; }
-        .del-btn { background: #ff3d00; color: white; border: none; padding: 8px 15px; border-radius: 12px; font-weight: bold; }
-        .edit-btn { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 12px; font-weight: bold; }
+        body { font-family: 'Heebo', sans-serif; background: #0f172a; color: white; margin: 0; padding: 20px; direction: rtl; }
+        .login-card { background: white; padding: 30px; border-radius: 30px; width: 320px; text-align: center; color: #333; margin: 100px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #adminPanel { display: none; max-width: 600px; margin: auto; }
+        
+        .section-box { background: white; color: #333; padding: 25px; border-radius: 30px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-top: 6px solid #ff3d00; }
+        .section-box.soon { border-top-color: #007bff; } /* צבע כחול לקטגוריית בקרוב */
+        
+        h2 { margin-top: 0; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+        input, textarea { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 20px; box-sizing: border-box; font-size: 16px; background: #f9f9f9; outline: none; }
+        
+        .btn { background: #ff3d00; color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 900; cursor: pointer; font-size: 18px; transition: 0.3s; }
+        .btn.soon-btn { background: #007bff; }
+        
+        .movie-item { display: flex; justify-content: space-between; align-items: center; background: #f4f4f4; padding: 12px 20px; margin-top: 10px; border-radius: 20px; }
+        .del-btn { background: #ff3d00; color: white; border: none; padding: 8px 15px; border-radius: 12px; cursor: pointer; }
+        .reset-btn { background: none; color: #94a3b8; border: none; width: 100%; margin-top: 20px; cursor: pointer; font-size: 13px; }
     </style>
 </head>
 <body>
 
     <div id="loginSection" class="login-card">
-        <h2>ZOVEX ADMIN</h2>
+        <h2 style="color:#ff3d00; justify-content:center;">ZOVEX ADMIN</h2>
         <input type="password" id="passInput" placeholder="סיסמה">
-        <button class="btn" onclick="checkPass()">כניסה לפאנל</button>
+        <button class="btn" onclick="checkPass()">כניסה למערכת</button>
     </div>
 
     <div id="adminPanel">
-        <h2 style="text-align:center; color:#ff3d00;">ניהול תוכן</h2>
-        <input type="hidden" id="editId">
-        <input type="text" id="vName" placeholder="שם הסרט">
-        <input type="text" id="vLink" placeholder="קישור צפייה">
-        <textarea id="vDesc" rows="3" placeholder="תקציר..."></textarea>
-        <input type="text" id="vPoster" placeholder="קישור לפוסטר">
-        <label style="display:block; margin: 10px;"><input type="checkbox" id="vSoon"> בקרוב</label>
-        <button id="submitBtn" class="btn" onclick="saveContent()">שמור ופרסם</button>
-        <div id="adminList"></div>
-        <button onclick="localStorage.clear(); location.reload();" style="margin-top:30px; width:100%; background:#eee; border:none; padding:12px; border-radius:15px; color:#666; font-weight:bold;">ניקוי זיכרון (Reset)</button>
+        
+        <div class="section-box soon">
+            <h2>⏳ ניהול "בקרוב"</h2>
+            <p style="font-size: 14px; color: #666;">סרטים שיופיעו בפס הגלילה העליון באתר</p>
+            <input type="text" id="soonName" placeholder="שם הסרט (בקרוב)">
+            <input type="text" id="soonPoster" placeholder="קישור לפוסטר">
+            <button class="btn soon-btn" onclick="addContent('soon')">+ הוסף ל"בקרוב"</button>
+            <div id="soonListContainer"></div>
+        </div>
+
+        <div class="section-box">
+            <h2>🎬 הוספת תוכן ראשי</h2>
+            <p style="font-size: 14px; color: #666;">סרטים שיופיעו בגלריה הראשית לצפייה</p>
+            <input type="text" id="vName" placeholder="שם הסרט">
+            <input type="text" id="vLink" placeholder="קישור לצפייה (Drive/Embed)">
+            <textarea id="vDesc" rows="2" placeholder="תקציר קצר..."></textarea>
+            <input type="text" id="vPoster" placeholder="קישור לפוסטר">
+            <button class="btn" onclick="addContent('active')">+ פרסם באתר</button>
+            <div id="mainListContainer"></div>
+        </div>
+
+        <button class="reset-btn" onclick="if(confirm('למחוק הכל?')) {localStorage.clear(); location.reload();}">ניקוי זיכרון כללי (Reset)</button>
     </div>
 
     <script src="admin.js"></script>
     <script>
         function checkPass() {
-            const pass = document.getElementById('passInput').value;
-            if(pass === 'Zvx@Master99') {
+            if(document.getElementById('passInput').value === 'Zvx@Master99') {
                 document.getElementById('loginSection').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
-                renderAdminList();
-            } else {
-                alert("סיסמה שגויה!");
-            }
+                renderLists();
+            } else { alert("סיסמה שגויה!"); }
         }
     </script>
 </body>
