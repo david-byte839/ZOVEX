@@ -2,33 +2,22 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | Streaming</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>ZOVEX | Home</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <header>
-        <div class="container">
-            <div class="logo">ZO<span>V</span>EX</div>
-            <div class="search-wrapper">
-                <input type="text" id="mainSearch" placeholder="חפש סרט או סדרה...">
-            </div>
-        </div>
+        <div class="logo">ZO<span>V</span>EX</div>
+        <input type="text" id="mainSearch" placeholder="חיפוש...">
     </header>
-
-    <main class="container">
-        <div id="movieGrid" class="movie-grid"></div>
-    </main>
-
+    <div id="movieGrid" class="movie-grid"></div>
     <div id="videoModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closePlayer()">&times;</span>
-            <div id="videoFrame" class="video-container"></div>
-            <h2 id="modalTitle"></h2>
+            <span onclick="closePlayer()">&times;</span>
+            <div id="videoFrame"></div>
         </div>
     </div>
-
+    <script src="assets/data.js"></script>
     <script src="assets/app.js"></script>
 </body>
 </html>
