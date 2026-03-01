@@ -2,34 +2,36 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>ZOVEX | AI Admin Panel</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="admin.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOVEX | Streaming Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="admin-container">
-        <h1>פאנל ניהול ZOVEX <span>AI</span></h1>
-        <p id="status-text">המערכת מוכנה לבדיקת תוכן</p>
-
-        <div class="input-group">
-            <input type="text" id="movie-name" placeholder="שם הסרט/סדרה">
-            <input type="text" id="movie-poster" placeholder="קישור ישיר לתמונה (Direct Link)">
-            <input type="text" id="movie-link" placeholder="קישור לוידאו (Google Drive / YouTube)">
-            <select id="movie-cat">
-                <option value="כללי">קטגוריה: כללי</option>
-                <option value="סרטים">סרטים</option>
-                <option value="סדרות">סדרות</option>
-                <option value="אנימה">אנימה</option>
-            </select>
+<header>
+    <div class="container">
+        <div class="logo">ZO<span>V</span>EX</div>
+        <div class="search-wrapper">
+            <input type="text" id="mainSearch" placeholder="חפש סרט, סדרה או קוד ניהול...">
+            <span class="search-icon">🔍</span>
         </div>
-
-        <button id="check-btn" onclick="processWithAI()">בדוק ושמור עם Gemini</button>
-        
-        <div id="ai-response"></div>
-        <a href="../index.html" class="back-link">חזרה לאתר הצפייה</a>
     </div>
+</header>
 
-    <script src="admin.js"></script>
+<main class="container">
+    <div id="movieGrid" class="movie-grid">
+        </div>
+</main>
+
+<div id="videoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closePlayer()">&times;</span>
+        <div class="video-container" id="videoFrame"></div>
+        <h2 id="modalTitle"></h2>
+    </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
