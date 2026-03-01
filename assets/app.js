@@ -1,21 +1,22 @@
-let currentFilter = null;
+let currentFilter = 'הכל';
 
-function render(filter = null) {
-    currentFilter = filter;
+function render() {
     const row = document.getElementById('contentRow');
     const catBar = document.getElementById('categoriesBar');
-    row.innerHTML = '';
     
-    // סרגל קטגוריות
-    catBar.innerHTML = `<button class="cat-btn ${!filter?'active':''}" onclick="render(null)">🌟 הכל</button>`;
+    // רענון קטגוריות - מציג רק אם יש
+    catBar.innerHTML = CATS.length > 0 ? `<button class="cat-btn ${currentFilter==='הכל'?'active':''}" onclick="setFilter('הכל')">הכל</button>` : '';
     CATS.forEach(c => {
-        catBar.innerHTML += `<button class="cat-btn ${filter===c?'active':''}" onclick="render('${c}')">${c}</button>`;
+        catBar.innerHTML += `<button class="cat-btn ${currentFilter===c?'active':''}" onclick="setFilter('${c}')">${c}</button>`;
     });
 
-    // כרטיסיות תוכן
-    const filtered = DB.filter(i => !filter || i.category === filter);
-    if(filtered.length === 0) row.innerHTML = '<p style="padding:20px; color:#888;">אין תוכן בקטגוריה זו עדיין...</p>';
+    row.innerHTML = '';
+    const filtered = DB.filter(i => currentFilter === 'הכל' || i.category === currentFilter);
     
+    if(filtered.length === 0) {
+        row.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#999; margin-top:50px;">אין תוכן להצגה. היכנס לניהול (ADMIN) כדי להוסיף.</p>';
+    }
+
     filtered.forEach(item => {
         const card = document.createElement('div');
         card.className = 'movie-card';
@@ -25,80 +26,46 @@ function render(filter = null) {
     });
 }
 
-function getEmbedUrl(input) {
-    if (input.includes('<iframe')) return input;
-    // זיהוי Google Drive
-    if (input.includes('drive.google.com')) {
-        return `<iframe src="${input.replace('/view', '/preview')}" frameborder="0" allowfullscreen></iframe>`;
-    }
-    // לינק רגיל הופך ל-iframe
-    return `<iframe src="${input}" frameborder="0" allowfullscreen></iframe>`;
-}
+function setFilter(c) { currentFilter = c; render(); }
 
 function openPlayer(item) {
-    const vArea = document.getElementById('videoContainer');
     document.getElementById('displayTitle').innerText = item.name;
-    document.getElementById('displayDesc').innerText = item.desc;
-    document.getElementById('displayPoster').src = item.poster;
+    const vArea = document.getElementById('videoContainer');
     const epList = document.getElementById('episodesList');
     epList.innerHTML = '';
 
     if (item.type === 'movie') {
-        vArea.innerHTML = getEmbedUrl(item.data);
-        epList.style.display = 'none';
+        vArea.innerHTML = `<iframe src="${formatUrl(item.data)}" allowfullscreen></iframe>`;
     } else {
-        vArea.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold;">בחר פרק מהרשימה</div>`;
-        epList.style.display = 'flex';
-        item.data.split('\n').forEach((line, index) => {
+        vArea.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#fff; background:#000;">בחר פרק</div>`;
+        item.data.split('\n').forEach(line => {
             if(!line.includes('|')) return;
             const [n, url] = line.split('|');
             const div = document.createElement('div');
-            div.className = 'episode-row';
-            div.innerHTML = `<span class="ep-icon">▶</span><span class="ep-name">${n}</span>`;
-            div.onclick = () => {
-                vArea.innerHTML = getEmbedUrl(url);
-                document.getElementById('playerOverlay').scrollTo({top: 0, behavior: 'smooth'});
-            };
+            div.style = "padding:15px; border-bottom:1px solid #eee; cursor:pointer;";
+            div.innerHTML = `▶ ${n}`;
+            div.onclick = () => vArea.innerHTML = `<iframe src="${formatUrl(url)}" allowfullscreen></iframe>`;
             epList.appendChild(div);
         });
     }
     document.getElementById('playerOverlay').style.display = 'block';
-    document.body.style.overflow = 'hidden';
+}
+
+function formatUrl(url) {
+    return url.includes('drive.google.com') ? url.replace('/view', '/preview') : url;
 }
 
 function closePlayer() { 
     document.getElementById('playerOverlay').style.display = 'none'; 
     document.getElementById('videoContainer').innerHTML = ''; 
-    document.body.style.overflow = 'auto';
 }
 
-// קוד סודי לפתיחת אדמין בחיפוש
 document.getElementById('searchBar').addEventListener('input', (e) => {
-    if(e.target.value === 'ADMIN123') {
+    if(e.target.value.toUpperCase() === 'ADMIN') {
         e.target.value = '';
         document.getElementById('adminOverlay').style.display = 'flex';
-        updateAdminCats();
-    }
-    // חיפוש רגיל
-    const term = e.target.value.toLowerCase();
-    if(term.length > 0) {
-        const filtered = DB.filter(i => i.name.toLowerCase().includes(term));
-        renderSearch(filtered);
-    } else {
-        render(currentFilter);
+        updateAdminUI();
     }
 });
 
-function renderSearch(data) {
-    const row = document.getElementById('contentRow');
-    row.innerHTML = '';
-    data.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'movie-card';
-        card.innerHTML = `<img src="${item.poster}"><div class="card-title">${item.name}</div>`;
-        card.onclick = () => openPlayer(item);
-        row.appendChild(card);
-    });
-}
-
-window.onload = () => render();
+window.onload = render;
