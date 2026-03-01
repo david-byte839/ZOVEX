@@ -1,35 +1,44 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZOVEX | עולם של תוכן</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZOVEX - סרטים וסדרות</title>
     <link rel="stylesheet" href="assets/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
-        <div class="logo">ZOVEX<span>.</span></div>
-        <input type="text" id="mainSearch" placeholder="חיפוש סרטים...">
-    </header>
-    <div id="soonSection" class="soon-container" style="display:none;">
-        <h3 class="soon-title">בקרוב ב-ZOVEX</h3>
-        <div id="soonList" class="soon-list"></div>
+
+    <div class="header">
+        <div class="logo">ZOV<span>EX</span></div>
+        <input type="text" id="mainSearch" placeholder="חיפוש...">
     </div>
-    <main id="movieGrid" class="movie-grid"></main>
+
+    <div id="soonSection" class="soon-container">
+        <div class="soon-title">בקרוב באתר</div>
+        <div class="soon-list" id="soonList"></div>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+
     <div id="moviePage" class="movie-page">
-        <span class="back-btn" onclick="closePage()">✕</span>
+        <div class="back-btn" onclick="closePage()">✕</div>
         <img id="pageImg" class="hero-img">
         <div class="details">
-            <h1 id="pageTitle"></h1>
+            <h2 id="pageTitle"></h2>
             <p id="pageDesc"></p>
-            <button class="play-btn" onclick="openPlayer()">▶ צפייה ישירה</button>
-        </div>
+            </div>
     </div>
+
     <div id="videoModal" class="video-modal">
-        <span class="close-player" onclick="closePlayer()">✕</span>
+        <div class="close-player" onclick="closePlayer()">✕</div>
         <div id="playerContainer" class="player-container"></div>
     </div>
+
+    <a href="https://t.me/ZOVE8" class="tg-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+    </a>
+
     <script src="assets/app.js"></script>
 </body>
 </html>
