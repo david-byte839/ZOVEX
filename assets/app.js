@@ -3,19 +3,19 @@ window.onload = () => { refreshSite(); };
 
 function refreshSite() {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    
-    // הצגת בקרוב
     const soonMovies = db.filter(m => m.type === 'soon');
     const soonSection = document.getElementById('soonSection');
-    if (soonMovies.length > 0 && soonSection) {
-        soonSection.style.display = 'block';
-        document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
+    if (soonSection) {
+        if (soonMovies.length > 0) {
+            soonSection.style.display = 'block';
+            document.getElementById('soonList').innerHTML = soonMovies.map(m => `<div class="soon-card"><img src="${m.poster}"></div>`).join('');
+        } else {
+            soonSection.style.display = 'none';
+        }
     }
 
-    // הצגת סרטים וסדרות (ללא כפילויות של אותה סדרה)
     const mainContent = db.filter(m => m.type === 'movie' || m.type === 'series');
     const grid = document.getElementById('movieGrid');
-    
     const uniqueContent = [];
     const map = new Map();
     for (const item of mainContent) {
@@ -43,8 +43,6 @@ function openDetails(name) {
     document.getElementById('pageDesc').innerText = currentContent.description || "";
     
     const detailsDiv = document.querySelector('.details');
-    
-    // ניקוי כפתורים קודמים
     const existingControls = document.getElementById('seriesControls');
     if(existingControls) existingControls.remove();
     const oldBtn = detailsDiv.querySelector('.play-btn');
@@ -53,8 +51,9 @@ function openDetails(name) {
     if (currentContent.type === 'series') {
         const seasons = [...new Set(items.map(i => i.season))].sort((a, b) => a - b);
         let html = `
-            <div id="seriesControls" style="margin-top:20px;">
-                <select id="seasonSelect" onchange="loadEpisodes('${name}')" style="width:100%; padding:15px; border-radius:20px; font-weight:bold; font-size:18px; border:2px solid #ff3d00; background: white; color: #333;">
+            <div id="seriesControls">
+                <p style="font-weight:bold; margin-bottom:5px; font-size:14px;">בחר עונה:</p>
+                <select id="seasonSelect" onchange="loadEpisodes('${name}')">
                     ${seasons.map(s => `<option value="${s}">עונה ${s}</option>`).join('')}
                 </select>
                 <div id="episodesList"></div>
@@ -62,9 +61,8 @@ function openDetails(name) {
         detailsDiv.insertAdjacentHTML('beforeend', html);
         loadEpisodes(name);
     } else {
-        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo('${currentContent.link}')">▶ צפייה ישירה</button>`);
+        detailsDiv.insertAdjacentHTML('beforeend', `<button class="play-btn" onclick="playVideo('${currentContent.link}')">▶ צפייה בסרט</button>`);
     }
-
     document.getElementById('moviePage').style.display = 'block';
 }
 
@@ -72,7 +70,6 @@ function loadEpisodes(name) {
     const db = JSON.parse(localStorage.getItem('zv_db')) || [];
     const selectedSeason = document.getElementById('seasonSelect').value;
     const episodes = db.filter(m => m.name === name && m.season === selectedSeason).sort((a,b) => a.episode - b.episode);
-    
     document.getElementById('episodesList').innerHTML = episodes.map(e => `
         <div class="episode-row" onclick="playVideo('${e.link}')">
             <span class="episode-play-icon">▶</span>
@@ -85,27 +82,22 @@ function loadEpisodes(name) {
 function playVideo(link) {
     const container = document.getElementById('playerContainer');
     container.innerHTML = ''; 
-    let embedUrl = "";
-
+    let embedUrl = link;
     if (link.includes('dailymotion.com')) {
         const videoId = link.split('/').pop();
         embedUrl = `https://www.dailymotion.com/embed/video/${videoId}?autoplay=1`;
-        container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
-    } 
-    else if (link.startsWith('v') && !link.includes('http')) {
+    } else if (link.includes('drive.google.com')) {
+        embedUrl = link.replace('/view', '/preview');
+    }
+    
+    if (link.startsWith('v') && !link.includes('http')) {
         const rumbleDivId = "rumble_" + link;
         container.innerHTML = `<div id="${rumbleDivId}"></div>`;
         !function(r,u,m,b,l,e){r._Rumble=b,r[b]||(r[b]=function(){(r[b]._=r[b]._||[]).push(arguments);if(r[b]._.length==1){l=u.createElement(m),e=u.getElementsByTagName(m)[0],l.async=1,l.src="https://rumble.com/embedJS/u4oqpwm"+(arguments[1].video?'.'+arguments[1].video:'')+"/?url="+encodeURIComponent(location.href)+"&args="+encodeURIComponent(JSON.stringify([].slice.apply(arguments))),e.parentNode.insertBefore(l,e)}})}(window, document, "script", "Rumble");
         window.Rumble("play", {"video": link, "div": rumbleDivId});
-    }
-    else if (link.includes('drive.google.com')) {
-        embedUrl = link.replace('/view', '/preview');
+    } else {
         container.innerHTML = `<iframe src="${embedUrl}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
     }
-    else {
-        container.innerHTML = `<iframe src="${link}" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay"></iframe>`;
-    }
-    
     document.getElementById('videoModal').style.display = 'flex';
 }
 
@@ -114,7 +106,3 @@ function closePlayer() {
     document.getElementById('videoModal').style.display = 'none'; 
     document.getElementById('playerContainer').innerHTML = ''; 
 }
-
-document.getElementById('mainSearch').addEventListener('input', (e) => {
-    if(e.target.value === 'ZOVEX_ADMIN_2026') window.location.href = 'admin/index.html';
-});
