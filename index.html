@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZOVEX | Official</title>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -13,15 +13,17 @@
     <div class="logo-container">
         <a class="glow-logo" href="index.html">ZO<span>V</span>EX</a>
     </div>
-    <div class="categories-bar" id="categoriesBar"></div>
     <div class="search-wrapper">
-        <input type="text" class="minimal-search" id="searchBar" placeholder="חפש תוכן או קוד אדמין...">
+        <input type="text" class="minimal-search" id="searchBar" placeholder="חפש סדרה או סרט...">
     </div>
+    <div class="categories-bar" id="categoriesBar"></div>
 </header>
 
-<main>
-    <section id="moviesSection"><h2 class="section-title">🎬 סרטים</h2><div class="cards-row" id="moviesRow"></div></section>
-    <section id="seriesSection"><h2 class="section-title">📺 סדרות</h2><div class="cards-row" id="seriesRow"></div></section>
+<main id="mainGrid">
+    <section>
+        <h2 class="section-title">🎬 סרטים וסדרות</h2>
+        <div class="cards-row" id="contentRow"></div>
+    </section>
 </main>
 
 <div class="player-overlay" id="playerOverlay">
@@ -41,49 +43,23 @@
     </div>
 </div>
 
-<div class="fab-wrapper">
-    <div class="fab-menu" id="fabMenu">
-        <a href="https://t.me/ZOVE8" target="_blank" class="fab-item">💬 תמיכה בטלגרם</a>
-        <a href="https://t.me/ZOVE8" target="_blank" class="fab-item">🎬 בקשת תוכן</a>
-    </div>
-    <div class="fab-main" id="fabBtn">💬</div>
-</div>
-
-<div class="admin-overlay" id="adminOverlay">
+<div id="adminOverlay" class="admin-modal">
     <div class="admin-box">
-        <div class="admin-tabs">
-            <button class="tab-btn active" onclick="openTab(event, 'movie')">סרט</button>
-            <button class="tab-btn" onclick="openTab(event, 'series')">סדרה</button>
-            <button class="tab-btn" onclick="openTab(event, 'categories')">📂 קטגוריות</button>
-        </div>
-
-        <div id="tab-movie" class="admin-form active-form">
-            <input id="m-name" placeholder="שם הסרט">
-            <input id="m-poster" placeholder="קישור לפוסטר">
-            <select id="m-category" class="category-select"></select>
-            <textarea id="m-desc" placeholder="תיאור הסרט..."></textarea>
-            <textarea id="m-embed" placeholder="קוד הטמעה (iframe)"></textarea>
-            <button class="save-btn" onclick="addContent('movie')">שמור סרט</button>
-        </div>
-
-        <div id="tab-series" class="admin-form" style="display:none;">
-            <input id="s-name" placeholder="שם הסדרה">
-            <input id="s-poster" placeholder="קישור לפוסטר">
-            <select id="s-category" class="category-select"></select>
-            <textarea id="s-desc" placeholder="תיאור הסדרה..."></textarea>
-            <textarea id="s-episodes" placeholder="שם פרק|קוד הטמעה (פרק בכל שורה)"></textarea>
-            <button class="save-btn" onclick="addContent('series')">שמור סדרה</button>
-        </div>
-
-        <div id="tab-categories" class="admin-form" style="display:none;">
-            <input id="cat-name" placeholder="שם קטגוריה">
-            <input id="cat-icon" placeholder="אימוג'י">
-            <button class="save-btn" onclick="addCategory()">הוסף</button>
-            <div id="categoriesList"></div>
-        </div>
-        <button class="exit-btn" onclick="closeAdmin()">סגור</button>
+        <h3>הוספת תוכן חדש</h3>
+        <select id="adminType">
+            <option value="movie">סרט</option>
+            <option value="series">סדרה</option>
+        </select>
+        <input type="text" id="adminName" placeholder="שם הכותר">
+        <input type="text" id="adminPoster" placeholder="לינק לתמונה (פוסטר)">
+        <textarea id="adminDesc" placeholder="תיאור קצר..."></textarea>
+        <textarea id="adminData" placeholder="לינק לסרט / רשימת פרקים (שם|לינק)"></textarea>
+        <button onclick="saveNewContent()">שמור תוכן</button>
+        <button onclick="closeAdmin()" class="cancel">ביטול</button>
     </div>
 </div>
+
+<div class="fab-btn" onclick="window.open('https://t.me/ZOVE8', '_blank')">💬</div>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
