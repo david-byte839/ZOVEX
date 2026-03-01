@@ -1,29 +1,27 @@
 function saveContent() {
-    const data = {
-        id: Date.now(),
-        name: document.getElementById('vName').value,
-        link: document.getElementById('vLink').value,
-        description: document.getElementById('vDesc').value,
-        category: document.getElementById('vCategory').value,
-        poster: document.getElementById('vPoster').value
-    };
+    const vName = document.getElementById('vName').value;
+    const vLink = document.getElementById('vLink').value;
+    const vDesc = document.getElementById('vDesc').value;
+    const vCat = document.getElementById('vCategory').value;
+    const vPost = document.getElementById('vPoster').value;
 
-    // בדיקה ששום שדה קריטי לא חסר
-    if(!data.name || !data.link || !data.poster) {
-        return alert("שגיאה: חובה למלא שם, קישור לסרט וקישור לתמונה!");
+    if(!vName || !vLink || !vPost) {
+        return alert("חובה למלא שם, קישור לסרט וקישור לתמונה!");
     }
+
+    const data = {
+        id: Date.now().toString(), // שמירה כמחרוזת למניעת בעיות השוואה
+        name: vName,
+        link: vLink,
+        description: vDesc,
+        category: vCat,
+        poster: vPost
+    };
     
-    // משיכת הנתונים הקיימים או יצירת מאגר חדש
     let db = JSON.parse(localStorage.getItem('zv_db')) || [];
-    
-    // הוספת הסרט החדש למאגר
     db.push(data);
-    
-    // שמירה בדפדפן
     localStorage.setItem('zv_db', JSON.stringify(db));
     
-    alert("הסרט נוסף בהצלחה לאתר!");
-    
-    // חזרה לדף הבית כדי לראות את התוצאה
+    alert("הסרט '" + vName + "' נוסף בהצלחה!");
     window.location.href = "../index.html";
 }
